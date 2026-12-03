@@ -11,6 +11,7 @@ import (
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/jsonutils"
 	"github.com/go-openapi/swag/typeutils"
+	"github.com/go-openapi/validate"
 )
 
 // CombinedStatus CombinedStatus holds the combined state of several statuses for a single commit
@@ -68,8 +69,8 @@ func (m *CombinedStatus) validateStatuses(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.Statuses); i++ {
-		if typeutils.IsZero(m.Statuses[i]) { // not required
-			continue
+		if m.Statuses[i] == nil {
+			return validate.Required("statuses"+"."+strconv.Itoa(i), "body", m.Statuses[i])
 		}
 
 		if m.Statuses[i] != nil {
@@ -165,7 +166,7 @@ func (m *CombinedStatus) contextValidateStatuses(ctx context.Context, formats st
 		if m.Statuses[i] != nil {
 
 			if typeutils.IsZero(m.Statuses[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Statuses[i].ContextValidate(ctx, formats); err != nil {

@@ -22,12 +22,12 @@ type CommitAffectedFiles struct {
 }
 
 // Validate validates this commit affected files
-func (m *CommitAffectedFiles) Validate(formats strfmt.Registry) error {
+func (m *CommitAffectedFiles) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this commit affected files based on context it is used
-func (m *CommitAffectedFiles) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CommitAffectedFiles) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

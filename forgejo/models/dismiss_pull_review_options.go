@@ -22,12 +22,12 @@ type DismissPullReviewOptions struct {
 }
 
 // Validate validates this dismiss pull review options
-func (m *DismissPullReviewOptions) Validate(formats strfmt.Registry) error {
+func (m *DismissPullReviewOptions) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this dismiss pull review options based on context it is used
-func (m *DismissPullReviewOptions) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *DismissPullReviewOptions) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

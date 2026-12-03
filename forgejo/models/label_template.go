@@ -30,12 +30,12 @@ type LabelTemplate struct {
 }
 
 // Validate validates this label template
-func (m *LabelTemplate) Validate(formats strfmt.Registry) error {
+func (m *LabelTemplate) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this label template based on context it is used
-func (m *LabelTemplate) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *LabelTemplate) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

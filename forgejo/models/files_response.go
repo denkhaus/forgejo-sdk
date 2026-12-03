@@ -11,6 +11,7 @@ import (
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/jsonutils"
 	"github.com/go-openapi/swag/typeutils"
+	"github.com/go-openapi/validate"
 )
 
 // FilesResponse FilesResponse contains information about multiple files from a repo
@@ -56,8 +57,8 @@ func (m *FilesResponse) validateFiles(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.Files); i++ {
-		if typeutils.IsZero(m.Files[i]) { // not required
-			continue
+		if m.Files[i] == nil {
+			return validate.Required("files"+"."+strconv.Itoa(i), "body", m.Files[i])
 		}
 
 		if m.Files[i] != nil {
@@ -155,7 +156,7 @@ func (m *FilesResponse) contextValidateFiles(ctx context.Context, formats strfmt
 		if m.Files[i] != nil {
 
 			if typeutils.IsZero(m.Files[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Files[i].ContextValidate(ctx, formats); err != nil {

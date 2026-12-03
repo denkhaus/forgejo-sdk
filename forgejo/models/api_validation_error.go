@@ -22,12 +22,12 @@ type APIValidationError struct {
 }
 
 // Validate validates this API validation error
-func (m *APIValidationError) Validate(formats strfmt.Registry) error {
+func (m *APIValidationError) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this API validation error based on context it is used
-func (m *APIValidationError) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *APIValidationError) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

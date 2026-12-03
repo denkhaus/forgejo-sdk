@@ -34,12 +34,12 @@ type GitEntry struct {
 }
 
 // Validate validates this git entry
-func (m *GitEntry) Validate(formats strfmt.Registry) error {
+func (m *GitEntry) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this git entry based on context it is used
-func (m *GitEntry) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *GitEntry) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

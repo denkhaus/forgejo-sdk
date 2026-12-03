@@ -112,8 +112,8 @@ func (m *Release) validateAttachments(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.Attachments); i++ {
-		if typeutils.IsZero(m.Attachments[i]) { // not required
-			continue
+		if m.Attachments[i] == nil {
+			return validate.Required("assets"+"."+strconv.Itoa(i), "body", m.Attachments[i])
 		}
 
 		if m.Attachments[i] != nil {
@@ -235,7 +235,7 @@ func (m *Release) contextValidateAttachments(ctx context.Context, formats strfmt
 		if m.Attachments[i] != nil {
 
 			if typeutils.IsZero(m.Attachments[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Attachments[i].ContextValidate(ctx, formats); err != nil {

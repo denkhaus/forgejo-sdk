@@ -22,12 +22,12 @@ type EditQuotaRuleOptions struct {
 }
 
 // Validate validates this edit quota rule options
-func (m *EditQuotaRuleOptions) Validate(formats strfmt.Registry) error {
+func (m *EditQuotaRuleOptions) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this edit quota rule options based on context it is used
-func (m *EditQuotaRuleOptions) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *EditQuotaRuleOptions) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

@@ -106,7 +106,7 @@ func (m *CreateMilestoneOption) validateState(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this create milestone option based on context it is used
-func (m *CreateMilestoneOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CreateMilestoneOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

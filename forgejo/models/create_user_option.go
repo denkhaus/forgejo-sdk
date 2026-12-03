@@ -24,9 +24,8 @@ type CreateUserOption struct {
 	Created strfmt.DateTime `json:"created_at,omitempty"`
 
 	// email
-	// Required: true
 	// Format: email
-	Email *strfmt.Email `json:"email"`
+	Email strfmt.Email `json:"email,omitempty"`
 
 	// full name
 	FullName string `json:"full_name,omitempty"`
@@ -92,9 +91,8 @@ func (m *CreateUserOption) validateCreated(formats strfmt.Registry) error {
 }
 
 func (m *CreateUserOption) validateEmail(formats strfmt.Registry) error {
-
-	if err := validate.Required("email", "body", m.Email); err != nil {
-		return err
+	if typeutils.IsZero(m.Email) { // not required
+		return nil
 	}
 
 	if err := validate.FormatOf("email", "body", "email", m.Email.String(), formats); err != nil {
@@ -114,7 +112,7 @@ func (m *CreateUserOption) validateUsername(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this create user option based on context it is used
-func (m *CreateUserOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CreateUserOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

@@ -37,12 +37,12 @@ type GeneralRepoSettings struct {
 }
 
 // Validate validates this general repo settings
-func (m *GeneralRepoSettings) Validate(formats strfmt.Registry) error {
+func (m *GeneralRepoSettings) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this general repo settings based on context it is used
-func (m *GeneralRepoSettings) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *GeneralRepoSettings) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

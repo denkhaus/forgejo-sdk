@@ -74,7 +74,7 @@ func (m *CreateLabelOption) validateName(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this create label option based on context it is used
-func (m *CreateLabelOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CreateLabelOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

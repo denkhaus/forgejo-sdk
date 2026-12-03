@@ -35,7 +35,8 @@ type EditTeamOption struct {
 	// Enum: ["read","write","admin"]
 	Permission string `json:"permission,omitempty"`
 
-	// units
+	//
+	// Deprecated: This variable should be replaced by UnitsMap and will be dropped in later versions.
 	// Example: ["repo.code","repo.issues","repo.ext_issues","repo.wiki","repo.pulls","repo.releases","repo.projects","repo.ext_wiki"]
 	Units []string `json:"units"`
 
@@ -117,7 +118,7 @@ func (m *EditTeamOption) validatePermission(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this edit team option based on context it is used
-func (m *EditTeamOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *EditTeamOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

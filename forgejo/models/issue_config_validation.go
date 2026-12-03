@@ -22,12 +22,12 @@ type IssueConfigValidation struct {
 }
 
 // Validate validates this issue config validation
-func (m *IssueConfigValidation) Validate(formats strfmt.Registry) error {
+func (m *IssueConfigValidation) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this issue config validation based on context it is used
-func (m *IssueConfigValidation) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *IssueConfigValidation) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

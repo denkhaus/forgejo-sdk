@@ -25,12 +25,12 @@ type InternalTracker struct {
 }
 
 // Validate validates this internal tracker
-func (m *InternalTracker) Validate(formats strfmt.Registry) error {
+func (m *InternalTracker) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this internal tracker based on context it is used
-func (m *InternalTracker) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *InternalTracker) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

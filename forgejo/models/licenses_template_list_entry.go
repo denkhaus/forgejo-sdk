@@ -25,12 +25,12 @@ type LicensesTemplateListEntry struct {
 }
 
 // Validate validates this licenses template list entry
-func (m *LicensesTemplateListEntry) Validate(formats strfmt.Registry) error {
+func (m *LicensesTemplateListEntry) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this licenses template list entry based on context it is used
-func (m *LicensesTemplateListEntry) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *LicensesTemplateListEntry) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

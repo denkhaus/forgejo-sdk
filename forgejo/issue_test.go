@@ -68,8 +68,15 @@ func deleteIssue(t *testing.T, c *Client) {
 
 func editIssues(t *testing.T, c *Client) {
 	log.Println("== TestEditIssues ==")
-	il, _, err := c.ListIssues(ListIssueOption{KeyWord: "soon!"})
-	require.NoError(t, err)
+	// Forgejo 17 (gitea 1.22) serves the global issue search from the bleve
+	// indexer — freshly created issues only appear there after a short delay,
+	// so poll instead of relying on a fixed sleep (200 ms proved insufficient).
+	var il []*models.Issue
+	require.Eventually(t, func() bool {
+		var err error
+		il, _, err = c.ListIssues(ListIssueOption{KeyWord: "soon!"})
+		return err == nil && len(il) > 0
+	}, 15*time.Second, 200*time.Millisecond, "issue search should find the freshly created issues")
 	issue, _, err := c.GetIssue(il[0].User.UserName, il[0].Repository.Name, il[0].Index)
 	require.NoError(t, err)
 

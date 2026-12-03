@@ -82,8 +82,8 @@ func (m *ChangeFilesOptions) validateFiles(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.Files); i++ {
-		if typeutils.IsZero(m.Files[i]) { // not required
-			continue
+		if m.Files[i] == nil {
+			return validate.Required("files"+"."+strconv.Itoa(i), "body", m.Files[i])
 		}
 
 		if m.Files[i] != nil {
@@ -208,7 +208,7 @@ func (m *ChangeFilesOptions) contextValidateFiles(ctx context.Context, formats s
 		if m.Files[i] != nil {
 
 			if typeutils.IsZero(m.Files[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Files[i].ContextValidate(ctx, formats); err != nil {

@@ -10,6 +10,7 @@ import (
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/typeutils"
+	"github.com/go-openapi/validate"
 )
 
 // QuotaUsedArtifactList QuotaUsedArtifactList represents a list of artifacts counting towards a user's quota
@@ -22,8 +23,8 @@ func (m QuotaUsedArtifactList) Validate(formats strfmt.Registry) error {
 	var res []error
 
 	for i := 0; i < len(m); i++ {
-		if typeutils.IsZero(m[i]) { // not required
-			continue
+		if m[i] == nil {
+			return validate.Required(strconv.Itoa(i), "body", m[i])
 		}
 
 		if m[i] != nil {
@@ -58,7 +59,7 @@ func (m QuotaUsedArtifactList) ContextValidate(ctx context.Context, formats strf
 		if m[i] != nil {
 
 			if typeutils.IsZero(m[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m[i].ContextValidate(ctx, formats); err != nil {

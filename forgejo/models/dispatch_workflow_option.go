@@ -51,7 +51,7 @@ func (m *DispatchWorkflowOption) validateRef(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this dispatch workflow option based on context it is used
-func (m *DispatchWorkflowOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *DispatchWorkflowOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

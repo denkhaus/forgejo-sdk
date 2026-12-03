@@ -25,12 +25,12 @@ type DispatchWorkflowRun struct {
 }
 
 // Validate validates this dispatch workflow run
-func (m *DispatchWorkflowRun) Validate(formats strfmt.Registry) error {
+func (m *DispatchWorkflowRun) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this dispatch workflow run based on context it is used
-func (m *DispatchWorkflowRun) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *DispatchWorkflowRun) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

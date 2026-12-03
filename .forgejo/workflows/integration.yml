@@ -15,16 +15,29 @@ jobs:
       HTTP_PROXY: ""
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version: ">=1.22"
-          check-latest: true
-      - run: make clean
-      - run: make vet
-      - run: make ci-lint
-      - run: make build
-      # `make test` is self-contained: it downloads the forgejo v16.0.2 binary
-      # via test-instance-start, runs it on localhost:3000, waits for it, then
-      # runs the suite. No external service container needed (act_runner's
-      # service-container networking is unreliable here).
-      - run: make test
+      - name: Install mise + tools (versions pinned in mise.toml)
+        env:
+          # ACTIONS_STEP_PROXY_TOKEN is a real GitHub token (Forgejo secret).
+          # Export at runtime under a name the runner won't clobber (ADR-0004
+          # pattern from forgejo-cli ci.yml).
+          GH_TOOL_TOKEN: ${{ secrets.ACTIONS_STEP_PROXY_TOKEN }}
+        run: |
+          curl -L https://mise.run | sh
+          export GITHUB_TOKEN="$GH_TOOL_TOKEN"
+          # Scoped install: CI needs go/just/nushell only (the forgejo test
+          # suite recipe runs nu scripts; gofumpt/golangci-lint are go run
+          # invocation-pinned and need no mise entry). Tools declared with a
+          # backend prefix in mise.toml must be installed by that full
+          # identity ("github:...") — a bare registry name resolves a
+          # different backend and leaves the shim unactivated.
+          "$HOME/.local/bin/mise" install go just "github:nushell/nushell"
+          echo "$HOME/.local/share/mise/shims" >> "$GITHUB_PATH"
+      - run: just go vet
+      - run: just lint go
+      - run: just go build
+      # `just forgejo` is self-contained: it downloads the forgejo binary
+      # (release pinned in scripts/test_instance.nu, cached in test-cache/),
+      # boots it on localhost:3000, waits for readiness, runs the suite and
+      # always stops the instance — also on failure. Full test output lands
+      # in test/test-output.log.
+      - run: just forgejo

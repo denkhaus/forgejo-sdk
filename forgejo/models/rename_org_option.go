@@ -45,7 +45,7 @@ func (m *RenameOrgOption) validateNewName(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this rename org option based on context it is used
-func (m *RenameOrgOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *RenameOrgOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

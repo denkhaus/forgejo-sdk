@@ -37,12 +37,12 @@ type PackageFile struct {
 }
 
 // Validate validates this package file
-func (m *PackageFile) Validate(formats strfmt.Registry) error {
+func (m *PackageFile) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this package file based on context it is used
-func (m *PackageFile) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *PackageFile) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

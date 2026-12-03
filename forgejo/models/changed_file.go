@@ -43,12 +43,12 @@ type ChangedFile struct {
 }
 
 // Validate validates this changed file
-func (m *ChangedFile) Validate(formats strfmt.Registry) error {
+func (m *ChangedFile) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this changed file based on context it is used
-func (m *ChangedFile) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *ChangedFile) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

@@ -52,12 +52,12 @@ type UserSettings struct {
 }
 
 // Validate validates this user settings
-func (m *UserSettings) Validate(formats strfmt.Registry) error {
+func (m *UserSettings) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this user settings based on context it is used
-func (m *UserSettings) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *UserSettings) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

@@ -16,11 +16,11 @@ import (
 type Duration int64
 
 // Validate validates this duration
-func (m Duration) Validate(formats strfmt.Registry) error {
+func (m Duration) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this duration based on context it is used
-func (m Duration) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m Duration) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

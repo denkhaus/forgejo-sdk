@@ -57,4 +57,15 @@ func TestRepoActionRuns(t *testing.T) {
 		jobLogs2.Close()
 	}
 	assert.Error(t, err)
+
+	// job detail of a non-existent job -> error
+	_, _, err = c.GetActionRunJob(owner, name, 999999)
+	require.Error(t, err)
+
+	// rerunning a non-existent run / job -> error
+	_, err = c.RerunActionRun(owner, name, 999999)
+	require.Error(t, err)
+
+	_, err = c.RerunActionJob(owner, name, 999999)
+	require.Error(t, err)
 }

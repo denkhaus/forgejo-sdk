@@ -45,7 +45,7 @@ func (m *SetUserQuotaGroupsOptions) validateGroups(formats strfmt.Registry) erro
 }
 
 // ContextValidate validates this set user quota groups options based on context it is used
-func (m *SetUserQuotaGroupsOptions) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *SetUserQuotaGroupsOptions) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

@@ -25,12 +25,12 @@ type CreateWikiPageOptions struct {
 }
 
 // Validate validates this create wiki page options
-func (m *CreateWikiPageOptions) Validate(formats strfmt.Registry) error {
+func (m *CreateWikiPageOptions) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this create wiki page options based on context it is used
-func (m *CreateWikiPageOptions) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CreateWikiPageOptions) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

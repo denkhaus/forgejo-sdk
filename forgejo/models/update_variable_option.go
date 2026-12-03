@@ -50,7 +50,7 @@ func (m *UpdateVariableOption) validateValue(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this update variable option based on context it is used
-func (m *UpdateVariableOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *UpdateVariableOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

@@ -22,12 +22,12 @@ type GPGKeyEmail struct {
 }
 
 // Validate validates this g p g key email
-func (m *GPGKeyEmail) Validate(formats strfmt.Registry) error {
+func (m *GPGKeyEmail) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this g p g key email based on context it is used
-func (m *GPGKeyEmail) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *GPGKeyEmail) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

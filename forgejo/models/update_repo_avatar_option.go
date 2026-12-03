@@ -19,12 +19,12 @@ type UpdateRepoAvatarOption struct {
 }
 
 // Validate validates this update repo avatar option
-func (m *UpdateRepoAvatarOption) Validate(formats strfmt.Registry) error {
+func (m *UpdateRepoAvatarOption) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this update repo avatar option based on context it is used
-func (m *UpdateRepoAvatarOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *UpdateRepoAvatarOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

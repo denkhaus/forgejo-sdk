@@ -14,11 +14,11 @@ import (
 type StateType string
 
 // Validate validates this state type
-func (m StateType) Validate(formats strfmt.Registry) error {
+func (m StateType) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this state type based on context it is used
-func (m StateType) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m StateType) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

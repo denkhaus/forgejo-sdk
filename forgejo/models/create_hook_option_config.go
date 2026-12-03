@@ -15,11 +15,11 @@ import (
 type CreateHookOptionConfig map[string]string
 
 // Validate validates this create hook option config
-func (m CreateHookOptionConfig) Validate(formats strfmt.Registry) error {
+func (m CreateHookOptionConfig) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this create hook option config based on context it is used
-func (m CreateHookOptionConfig) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m CreateHookOptionConfig) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

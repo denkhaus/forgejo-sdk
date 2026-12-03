@@ -64,8 +64,8 @@ func (m *CreateAccessTokenOption) validateRepositories(formats strfmt.Registry) 
 	}
 
 	for i := 0; i < len(m.Repositories); i++ {
-		if typeutils.IsZero(m.Repositories[i]) { // not required
-			continue
+		if m.Repositories[i] == nil {
+			return validate.Required("repositories"+"."+strconv.Itoa(i), "body", m.Repositories[i])
 		}
 
 		if m.Repositories[i] != nil {
@@ -109,7 +109,7 @@ func (m *CreateAccessTokenOption) contextValidateRepositories(ctx context.Contex
 		if m.Repositories[i] != nil {
 
 			if typeutils.IsZero(m.Repositories[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Repositories[i].ContextValidate(ctx, formats); err != nil {

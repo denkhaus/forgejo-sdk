@@ -25,12 +25,12 @@ type FileLinksResponse struct {
 }
 
 // Validate validates this file links response
-func (m *FileLinksResponse) Validate(formats strfmt.Registry) error {
+func (m *FileLinksResponse) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this file links response based on context it is used
-func (m *FileLinksResponse) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *FileLinksResponse) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

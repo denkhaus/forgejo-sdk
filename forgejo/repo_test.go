@@ -85,11 +85,11 @@ func TestRepoMigrateAndLanguages(t *testing.T) {
 	time.Sleep(time.Second * 2)
 	lang, _, err := c.GetRepoLanguages(repoM.Owner.UserName, repoM.Name)
 	require.NoError(t, err)
-	assert.Len(t, lang, 2)
-	// language byte counts drift as the upstream mirror and Forgejo's analyser
-	// evolve, so only assert presence and a loose lower bound for Go.
+	// Forgejo 17's linguist reports only Go for this repo (Makefile is no
+	// longer detected); assert presence and a loose lower bound instead of a
+	// fixed language set. Byte counts drift as the analyser evolves.
+	assert.NotEmpty(t, lang)
 	assert.Contains(t, lang, "Go")
-	assert.Contains(t, lang, "Makefile")
 	assert.Greater(t, lang["Go"], int64(100000))
 }
 

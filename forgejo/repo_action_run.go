@@ -68,6 +68,67 @@ func (c *Client) ListActionRunJobs(owner, repo string, runID int64) ([]*models.A
 	return jobs, resp, err
 }
 
+// GetActionRunJob returns a single workflow run job, including its step list.
+func (c *Client) GetActionRunJob(owner, repo string, jobID int64) (*models.ActionRunJob, *Response, error) {
+	if err := escapeValidatePathSegments(&owner, &repo); err != nil {
+		return nil, nil, err
+	}
+	job := new(models.ActionRunJob)
+	resp, err := c.getParsedResponse("GET", fmt.Sprintf("/repos/%s/%s/actions/jobs/%d", owner, repo, jobID), jsonHeader, nil, job)
+	if err != nil {
+		return nil, resp, err
+	}
+	return job, resp, nil
+}
+
+// RerunActionRun reruns a completed workflow run (succeeded, failed, cancelled
+// or skipped). Rerunning a pending or running run fails with an error.
+func (c *Client) RerunActionRun(owner, repo string, runID int64) (*Response, error) {
+	if err := escapeValidatePathSegments(&owner, &repo); err != nil {
+		return nil, err
+	}
+	status, resp, err := c.getStatusCode("POST", fmt.Sprintf("/repos/%s/%s/actions/runs/%d/rerun", owner, repo, runID), jsonHeader, nil)
+	if err != nil {
+		return resp, err
+	}
+	switch status {
+	case http.StatusNoContent, http.StatusOK:
+		return resp, nil
+	case http.StatusBadRequest:
+		return resp, fmt.Errorf("bad request: run may not be completed")
+	case http.StatusForbidden:
+		return resp, fmt.Errorf("forbidden: permission denied")
+	case http.StatusNotFound:
+		return resp, fmt.Errorf("repository or run not found")
+	default:
+		return resp, fmt.Errorf("unexpected Status: %d", status)
+	}
+}
+
+// RerunActionJob reruns a completed workflow job together with its dependent
+// jobs. Rerunning a pending or running job fails with an error.
+func (c *Client) RerunActionJob(owner, repo string, jobID int64) (*Response, error) {
+	if err := escapeValidatePathSegments(&owner, &repo); err != nil {
+		return nil, err
+	}
+	status, resp, err := c.getStatusCode("POST", fmt.Sprintf("/repos/%s/%s/actions/jobs/%d/rerun", owner, repo, jobID), jsonHeader, nil)
+	if err != nil {
+		return resp, err
+	}
+	switch status {
+	case http.StatusNoContent, http.StatusOK:
+		return resp, nil
+	case http.StatusBadRequest:
+		return resp, fmt.Errorf("bad request: job may not be completed")
+	case http.StatusForbidden:
+		return resp, fmt.Errorf("forbidden: permission denied")
+	case http.StatusNotFound:
+		return resp, fmt.Errorf("repository or job not found")
+	default:
+		return resp, fmt.Errorf("unexpected Status: %d", status)
+	}
+}
+
 // GetActionRunLogs downloads a ZIP archive containing the plaintext logs of
 // every job in a workflow run. The returned io.ReadCloser streams the raw
 // archive bytes and must be closed by the caller.

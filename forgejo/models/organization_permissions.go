@@ -31,12 +31,12 @@ type OrganizationPermissions struct {
 }
 
 // Validate validates this organization permissions
-func (m *OrganizationPermissions) Validate(formats strfmt.Registry) error {
+func (m *OrganizationPermissions) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this organization permissions based on context it is used
-func (m *OrganizationPermissions) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *OrganizationPermissions) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

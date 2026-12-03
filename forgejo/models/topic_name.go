@@ -19,12 +19,12 @@ type TopicName struct {
 }
 
 // Validate validates this topic name
-func (m *TopicName) Validate(formats strfmt.Registry) error {
+func (m *TopicName) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this topic name based on context it is used
-func (m *TopicName) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *TopicName) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

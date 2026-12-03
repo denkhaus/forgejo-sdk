@@ -49,7 +49,7 @@ func (m *DeleteLabelsOption) validateUpdated(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this delete labels option based on context it is used
-func (m *DeleteLabelsOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *DeleteLabelsOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

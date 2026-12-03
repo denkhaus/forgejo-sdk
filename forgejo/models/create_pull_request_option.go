@@ -73,7 +73,7 @@ func (m *CreatePullRequestOption) validateDeadline(formats strfmt.Registry) erro
 }
 
 // ContextValidate validates this create pull request option based on context it is used
-func (m *CreatePullRequestOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CreatePullRequestOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

@@ -25,12 +25,12 @@ type EditTagProtectionOption struct {
 }
 
 // Validate validates this edit tag protection option
-func (m *EditTagProtectionOption) Validate(formats strfmt.Registry) error {
+func (m *EditTagProtectionOption) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this edit tag protection option based on context it is used
-func (m *EditTagProtectionOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *EditTagProtectionOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

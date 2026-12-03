@@ -25,12 +25,12 @@ type RegisterRunnerResponse struct {
 }
 
 // Validate validates this register runner response
-func (m *RegisterRunnerResponse) Validate(formats strfmt.Registry) error {
+func (m *RegisterRunnerResponse) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this register runner response based on context it is used
-func (m *RegisterRunnerResponse) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *RegisterRunnerResponse) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

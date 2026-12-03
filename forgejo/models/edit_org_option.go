@@ -101,7 +101,7 @@ func (m *EditOrgOption) validateVisibility(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this edit org option based on context it is used
-func (m *EditOrgOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *EditOrgOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

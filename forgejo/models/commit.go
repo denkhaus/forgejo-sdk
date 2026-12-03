@@ -107,8 +107,8 @@ func (m *Commit) validateFiles(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.Files); i++ {
-		if typeutils.IsZero(m.Files[i]) { // not required
-			continue
+		if m.Files[i] == nil {
+			return validate.Required("files"+"."+strconv.Itoa(i), "body", m.Files[i])
 		}
 
 		if m.Files[i] != nil {
@@ -137,8 +137,8 @@ func (m *Commit) validateParents(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.Parents); i++ {
-		if typeutils.IsZero(m.Parents[i]) { // not required
-			continue
+		if m.Parents[i] == nil {
+			return validate.Required("parents"+"."+strconv.Itoa(i), "body", m.Parents[i])
 		}
 
 		if m.Parents[i] != nil {
@@ -294,7 +294,7 @@ func (m *Commit) contextValidateFiles(ctx context.Context, formats strfmt.Regist
 		if m.Files[i] != nil {
 
 			if typeutils.IsZero(m.Files[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Files[i].ContextValidate(ctx, formats); err != nil {
@@ -323,7 +323,7 @@ func (m *Commit) contextValidateParents(ctx context.Context, formats strfmt.Regi
 		if m.Parents[i] != nil {
 
 			if typeutils.IsZero(m.Parents[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Parents[i].ContextValidate(ctx, formats); err != nil {

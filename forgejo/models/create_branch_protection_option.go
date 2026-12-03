@@ -32,7 +32,7 @@ type CreateBranchProtectionOption struct {
 	// block on rejected reviews
 	BlockOnRejectedReviews bool `json:"block_on_rejected_reviews,omitempty"`
 
-	// Deprecated: true
+	// branch name
 	BranchName string `json:"branch_name,omitempty"`
 
 	// dismiss stale approvals
@@ -91,12 +91,12 @@ type CreateBranchProtectionOption struct {
 }
 
 // Validate validates this create branch protection option
-func (m *CreateBranchProtectionOption) Validate(formats strfmt.Registry) error {
+func (m *CreateBranchProtectionOption) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this create branch protection option based on context it is used
-func (m *CreateBranchProtectionOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CreateBranchProtectionOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

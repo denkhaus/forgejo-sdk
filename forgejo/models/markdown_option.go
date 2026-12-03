@@ -28,12 +28,12 @@ type MarkdownOption struct {
 }
 
 // Validate validates this markdown option
-func (m *MarkdownOption) Validate(formats strfmt.Registry) error {
+func (m *MarkdownOption) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this markdown option based on context it is used
-func (m *MarkdownOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *MarkdownOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

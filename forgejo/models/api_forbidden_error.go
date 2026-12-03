@@ -22,12 +22,12 @@ type APIForbiddenError struct {
 }
 
 // Validate validates this API forbidden error
-func (m *APIForbiddenError) Validate(formats strfmt.Registry) error {
+func (m *APIForbiddenError) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this API forbidden error based on context it is used
-func (m *APIForbiddenError) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *APIForbiddenError) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

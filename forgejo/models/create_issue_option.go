@@ -87,7 +87,7 @@ func (m *CreateIssueOption) validateTitle(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this create issue option based on context it is used
-func (m *CreateIssueOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CreateIssueOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

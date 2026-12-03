@@ -81,7 +81,7 @@ func (m *TagProtection) validateUpdated(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this tag protection based on context it is used
-func (m *TagProtection) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *TagProtection) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

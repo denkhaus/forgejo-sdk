@@ -28,12 +28,12 @@ type SyncForkInfo struct {
 }
 
 // Validate validates this sync fork info
-func (m *SyncForkInfo) Validate(formats strfmt.Registry) error {
+func (m *SyncForkInfo) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this sync fork info based on context it is used
-func (m *SyncForkInfo) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *SyncForkInfo) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

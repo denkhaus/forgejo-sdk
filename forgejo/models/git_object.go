@@ -25,12 +25,12 @@ type GitObject struct {
 }
 
 // Validate validates this git object
-func (m *GitObject) Validate(formats strfmt.Registry) error {
+func (m *GitObject) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this git object based on context it is used
-func (m *GitObject) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *GitObject) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

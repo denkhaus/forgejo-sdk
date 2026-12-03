@@ -19,12 +19,12 @@ type NoteOptions struct {
 }
 
 // Validate validates this note options
-func (m *NoteOptions) Validate(formats strfmt.Registry) error {
+func (m *NoteOptions) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this note options based on context it is used
-func (m *NoteOptions) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *NoteOptions) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

@@ -22,12 +22,12 @@ type NodeInfoServices struct {
 }
 
 // Validate validates this node info services
-func (m *NodeInfoServices) Validate(formats strfmt.Registry) error {
+func (m *NodeInfoServices) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this node info services based on context it is used
-func (m *NodeInfoServices) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *NodeInfoServices) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

@@ -22,12 +22,12 @@ type TagArchiveDownloadCount struct {
 }
 
 // Validate validates this tag archive download count
-func (m *TagArchiveDownloadCount) Validate(formats strfmt.Registry) error {
+func (m *TagArchiveDownloadCount) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this tag archive download count based on context it is used
-func (m *TagArchiveDownloadCount) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *TagArchiveDownloadCount) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

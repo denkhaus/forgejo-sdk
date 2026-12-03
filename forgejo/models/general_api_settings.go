@@ -28,12 +28,12 @@ type GeneralAPISettings struct {
 }
 
 // Validate validates this general API settings
-func (m *GeneralAPISettings) Validate(formats strfmt.Registry) error {
+func (m *GeneralAPISettings) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this general API settings based on context it is used
-func (m *GeneralAPISettings) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *GeneralAPISettings) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

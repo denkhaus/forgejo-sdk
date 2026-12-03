@@ -14,11 +14,11 @@ import (
 type TimeStamp int64
 
 // Validate validates this time stamp
-func (m TimeStamp) Validate(formats strfmt.Registry) error {
+func (m TimeStamp) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this time stamp based on context it is used
-func (m TimeStamp) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m TimeStamp) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

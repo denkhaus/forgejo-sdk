@@ -96,8 +96,8 @@ func (m *FileCommitResponse) validateParents(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.Parents); i++ {
-		if typeutils.IsZero(m.Parents[i]) { // not required
-			continue
+		if m.Parents[i] == nil {
+			return validate.Required("parents"+"."+strconv.Itoa(i), "body", m.Parents[i])
 		}
 
 		if m.Parents[i] != nil {
@@ -222,7 +222,7 @@ func (m *FileCommitResponse) contextValidateParents(ctx context.Context, formats
 		if m.Parents[i] != nil {
 
 			if typeutils.IsZero(m.Parents[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Parents[i].ContextValidate(ctx, formats); err != nil {

@@ -118,7 +118,7 @@ func (m *Attachment) validateType(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this attachment based on context it is used
-func (m *Attachment) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *Attachment) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

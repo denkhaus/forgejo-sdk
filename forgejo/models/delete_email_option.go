@@ -19,12 +19,12 @@ type DeleteEmailOption struct {
 }
 
 // Validate validates this delete email option
-func (m *DeleteEmailOption) Validate(formats strfmt.Registry) error {
+func (m *DeleteEmailOption) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this delete email option based on context it is used
-func (m *DeleteEmailOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *DeleteEmailOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

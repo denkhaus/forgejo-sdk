@@ -22,12 +22,12 @@ type APIInvalidTopicsError struct {
 }
 
 // Validate validates this API invalid topics error
-func (m *APIInvalidTopicsError) Validate(formats strfmt.Registry) error {
+func (m *APIInvalidTopicsError) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this API invalid topics error based on context it is used
-func (m *APIInvalidTopicsError) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *APIInvalidTopicsError) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

@@ -45,7 +45,7 @@ func (m *RenameUserOption) validateNewName(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this rename user option based on context it is used
-func (m *RenameUserOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *RenameUserOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

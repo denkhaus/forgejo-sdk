@@ -82,7 +82,7 @@ func (m *Organization) validateCreated(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this organization based on context it is used
-func (m *Organization) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *Organization) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

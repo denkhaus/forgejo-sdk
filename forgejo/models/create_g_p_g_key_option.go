@@ -48,7 +48,7 @@ func (m *CreateGPGKeyOption) validateArmoredKey(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this create g p g key option based on context it is used
-func (m *CreateGPGKeyOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CreateGPGKeyOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

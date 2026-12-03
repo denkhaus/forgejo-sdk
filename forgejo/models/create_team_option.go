@@ -35,7 +35,8 @@ type CreateTeamOption struct {
 	// Enum: ["read","write","admin"]
 	Permission string `json:"permission,omitempty"`
 
-	// units
+	//
+	// Deprecated: This variable should be replaced by UnitsMap and will be dropped in later versions.
 	// Example: ["repo.actions","repo.code","repo.issues","repo.ext_issues","repo.wiki","repo.ext_wiki","repo.pulls","repo.releases","repo.projects","repo.ext_wiki"]
 	Units []string `json:"units"`
 
@@ -117,7 +118,7 @@ func (m *CreateTeamOption) validatePermission(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this create team option based on context it is used
-func (m *CreateTeamOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CreateTeamOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

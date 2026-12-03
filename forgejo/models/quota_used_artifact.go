@@ -25,12 +25,12 @@ type QuotaUsedArtifact struct {
 }
 
 // Validate validates this quota used artifact
-func (m *QuotaUsedArtifact) Validate(formats strfmt.Registry) error {
+func (m *QuotaUsedArtifact) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this quota used artifact based on context it is used
-func (m *QuotaUsedArtifact) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *QuotaUsedArtifact) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

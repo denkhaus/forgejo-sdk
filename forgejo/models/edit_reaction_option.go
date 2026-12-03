@@ -19,12 +19,12 @@ type EditReactionOption struct {
 }
 
 // Validate validates this edit reaction option
-func (m *EditReactionOption) Validate(formats strfmt.Registry) error {
+func (m *EditReactionOption) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this edit reaction option based on context it is used
-func (m *EditReactionOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *EditReactionOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

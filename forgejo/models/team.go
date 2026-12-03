@@ -38,7 +38,8 @@ type Team struct {
 	// Enum: ["none","read","write","admin","owner"]
 	Permission string `json:"permission,omitempty"`
 
-	// units
+	//
+	// Deprecated: This variable should be replaced by UnitsMap and will be dropped in later versions.
 	// Example: ["repo.code","repo.issues","repo.ext_issues","repo.wiki","repo.pulls","repo.releases","repo.projects","repo.ext_wiki"]
 	Units []string `json:"units"`
 

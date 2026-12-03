@@ -83,7 +83,7 @@ func (m *AddCollaboratorOption) validatePermission(formats strfmt.Registry) erro
 }
 
 // ContextValidate validates this add collaborator option based on context it is used
-func (m *AddCollaboratorOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *AddCollaboratorOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

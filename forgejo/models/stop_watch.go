@@ -67,7 +67,7 @@ func (m *StopWatch) validateCreated(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this stop watch based on context it is used
-func (m *StopWatch) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *StopWatch) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

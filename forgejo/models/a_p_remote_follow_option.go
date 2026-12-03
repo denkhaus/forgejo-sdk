@@ -19,12 +19,12 @@ type APRemoteFollowOption struct {
 }
 
 // Validate validates this a p remote follow option
-func (m *APRemoteFollowOption) Validate(formats strfmt.Registry) error {
+func (m *APRemoteFollowOption) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this a p remote follow option based on context it is used
-func (m *APRemoteFollowOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *APRemoteFollowOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

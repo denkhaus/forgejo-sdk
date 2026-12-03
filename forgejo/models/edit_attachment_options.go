@@ -22,12 +22,12 @@ type EditAttachmentOptions struct {
 }
 
 // Validate validates this edit attachment options
-func (m *EditAttachmentOptions) Validate(formats strfmt.Registry) error {
+func (m *EditAttachmentOptions) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this edit attachment options based on context it is used
-func (m *EditAttachmentOptions) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *EditAttachmentOptions) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

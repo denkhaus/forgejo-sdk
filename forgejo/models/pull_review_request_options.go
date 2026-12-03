@@ -22,12 +22,12 @@ type PullReviewRequestOptions struct {
 }
 
 // Validate validates this pull review request options
-func (m *PullReviewRequestOptions) Validate(formats strfmt.Registry) error {
+func (m *PullReviewRequestOptions) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this pull review request options based on context it is used
-func (m *PullReviewRequestOptions) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *PullReviewRequestOptions) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

@@ -15,11 +15,11 @@ import (
 type CommitStatusState string
 
 // Validate validates this commit status state
-func (m CommitStatusState) Validate(formats strfmt.Registry) error {
+func (m CommitStatusState) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this commit status state based on context it is used
-func (m CommitStatusState) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m CommitStatusState) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

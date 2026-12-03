@@ -48,7 +48,7 @@ func (m *TransferRepoOption) validateNewOwner(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this transfer repo option based on context it is used
-func (m *TransferRepoOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *TransferRepoOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

@@ -52,7 +52,7 @@ func (m *Secret) validateCreated(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this secret based on context it is used
-func (m *Secret) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *Secret) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

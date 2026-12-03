@@ -61,7 +61,7 @@ func (m *Email) validateEmail(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this email based on context it is used
-func (m *Email) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *Email) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

@@ -11,6 +11,7 @@ import (
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/jsonutils"
 	"github.com/go-openapi/swag/typeutils"
+	"github.com/go-openapi/validate"
 )
 
 // CreatePullReviewOptions CreatePullReviewOptions are options to create a pull review
@@ -55,8 +56,8 @@ func (m *CreatePullReviewOptions) validateComments(formats strfmt.Registry) erro
 	}
 
 	for i := 0; i < len(m.Comments); i++ {
-		if typeutils.IsZero(m.Comments[i]) { // not required
-			continue
+		if m.Comments[i] == nil {
+			return validate.Required("comments"+"."+strconv.Itoa(i), "body", m.Comments[i])
 		}
 
 		if m.Comments[i] != nil {
@@ -125,7 +126,7 @@ func (m *CreatePullReviewOptions) contextValidateComments(ctx context.Context, f
 		if m.Comments[i] != nil {
 
 			if typeutils.IsZero(m.Comments[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Comments[i].ContextValidate(ctx, formats); err != nil {

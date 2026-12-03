@@ -55,7 +55,7 @@ func (m *CommitUser) validateEmail(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this commit user based on context it is used
-func (m *CommitUser) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CommitUser) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

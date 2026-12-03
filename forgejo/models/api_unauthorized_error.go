@@ -22,12 +22,12 @@ type APIUnauthorizedError struct {
 }
 
 // Validate validates this API unauthorized error
-func (m *APIUnauthorizedError) Validate(formats strfmt.Registry) error {
+func (m *APIUnauthorizedError) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this API unauthorized error based on context it is used
-func (m *APIUnauthorizedError) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *APIUnauthorizedError) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

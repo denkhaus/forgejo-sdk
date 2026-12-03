@@ -34,12 +34,12 @@ type MarkupOption struct {
 }
 
 // Validate validates this markup option
-func (m *MarkupOption) Validate(formats strfmt.Registry) error {
+func (m *MarkupOption) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this markup option based on context it is used
-func (m *MarkupOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *MarkupOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

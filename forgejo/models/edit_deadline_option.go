@@ -8,6 +8,7 @@ import (
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/jsonutils"
+	"github.com/go-openapi/swag/typeutils"
 	"github.com/go-openapi/validate"
 )
 
@@ -17,9 +18,8 @@ import (
 type EditDeadlineOption struct {
 
 	// deadline
-	// Required: true
 	// Format: date-time
-	Deadline *strfmt.DateTime `json:"due_date"`
+	Deadline strfmt.DateTime `json:"due_date,omitempty"`
 }
 
 // Validate validates this edit deadline option
@@ -37,9 +37,8 @@ func (m *EditDeadlineOption) Validate(formats strfmt.Registry) error {
 }
 
 func (m *EditDeadlineOption) validateDeadline(formats strfmt.Registry) error {
-
-	if err := validate.Required("due_date", "body", m.Deadline); err != nil {
-		return err
+	if typeutils.IsZero(m.Deadline) { // not required
+		return nil
 	}
 
 	if err := validate.FormatOf("due_date", "body", "date-time", m.Deadline.String(), formats); err != nil {
@@ -50,7 +49,7 @@ func (m *EditDeadlineOption) validateDeadline(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this edit deadline option based on context it is used
-func (m *EditDeadlineOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *EditDeadlineOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

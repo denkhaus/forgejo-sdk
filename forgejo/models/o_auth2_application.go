@@ -67,7 +67,7 @@ func (m *OAuth2Application) validateCreated(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this o auth2 application based on context it is used
-func (m *OAuth2Application) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *OAuth2Application) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

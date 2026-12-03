@@ -79,7 +79,7 @@ func (m *EditPullRequestOption) validateDeadline(formats strfmt.Registry) error 
 }
 
 // ContextValidate validates this edit pull request option based on context it is used
-func (m *EditPullRequestOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *EditPullRequestOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

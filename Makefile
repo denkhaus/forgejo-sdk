@@ -1,4 +1,10 @@
-GO ?= go
+	GO ?= go
+
+# The SDK is self-contained: the parent dev workspace (~/dev/gomodules/go.work)
+# must not influence resolution — the workspace no longer carries this module
+# (the go.work `use` entry was removed when forgejo-cli moved to the published
+# fork tag), so plain go commands inside the workspace fail at setup.
+export GOWORK := off
 
 WORK_DIR   := $(shell pwd)
 
@@ -11,7 +17,7 @@ PACKAGE := github.com/denkhaus/forgejo-sdk/forgejo/v2
 GOFUMPT_PACKAGE ?= mvdan.cc/gofumpt@v0.7.0
 GOLANGCI_LINT_PACKAGE ?= github.com/golangci/golangci-lint/cmd/golangci-lint@v1.63.4
 
-FORGEJO_VERSION := 16.0.2
+FORGEJO_VERSION := 17.0.2
 FORGEJO_DL := https://codeberg.org/forgejo/forgejo/releases/download/v$(FORGEJO_VERSION)/forgejo-$(FORGEJO_VERSION)-
 UNAME_S := $(shell uname -s)
 ifeq ($(UNAME_S),Linux)
@@ -105,6 +111,7 @@ test-instance-start: test-instance-stop
 	echo "ROOT = ${WORK_DIR}/test/data/" >> ${WORK_DIR}/test/conf/app.ini; \
 	echo "[server]" >> ${WORK_DIR}/test/conf/app.ini; \
 	echo "ROOT_URL = ${FORGEJO_SDK_TEST_URL}" >> ${WORK_DIR}/test/conf/app.ini; \
+	echo "DISABLE_SSH = true" >> ${WORK_DIR}/test/conf/app.ini; \
 	echo "[quota]" >> ${WORK_DIR}/test/conf/app.ini; \
 	echo "ENABLED = true" >> ${WORK_DIR}/test/conf/app.ini; \
 	${WORK_DIR}/test/forgejo-main migrate -c ${WORK_DIR}/test/conf/app.ini; \

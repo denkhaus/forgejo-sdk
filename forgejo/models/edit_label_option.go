@@ -34,12 +34,12 @@ type EditLabelOption struct {
 }
 
 // Validate validates this edit label option
-func (m *EditLabelOption) Validate(formats strfmt.Registry) error {
+func (m *EditLabelOption) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this edit label option based on context it is used
-func (m *EditLabelOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *EditLabelOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

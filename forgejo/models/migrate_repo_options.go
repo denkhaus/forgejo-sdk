@@ -76,7 +76,7 @@ type MigrateRepoOptions struct {
 	RepoOwnerID int64 `json:"uid,omitempty"`
 
 	// service
-	// Enum: ["git","github","gitea","gitlab","gogs","onedev","gitbucket","codebase","forgejo","pagure"]
+	// Enum: ["git","github","gitea","gitlab","gogs","onedev","gitbucket","codebase","forgejo","pagure","bitbucketdc"]
 	Service string `json:"service,omitempty"`
 
 	// wiki
@@ -127,7 +127,7 @@ var migrateRepoOptionsTypeServicePropEnum []any
 
 func init() {
 	var res []string
-	if err := json.Unmarshal([]byte(`["git","github","gitea","gitlab","gogs","onedev","gitbucket","codebase","forgejo","pagure"]`), &res); err != nil {
+	if err := json.Unmarshal([]byte(`["git","github","gitea","gitlab","gogs","onedev","gitbucket","codebase","forgejo","pagure","bitbucketdc"]`), &res); err != nil {
 		panic(err)
 	}
 	for _, v := range res {
@@ -166,6 +166,9 @@ const (
 
 	// MigrateRepoOptionsServicePagure captures enum value "pagure"
 	MigrateRepoOptionsServicePagure string = "pagure"
+
+	// MigrateRepoOptionsServiceBitbucketdc captures enum value "bitbucketdc"
+	MigrateRepoOptionsServiceBitbucketdc string = "bitbucketdc"
 )
 
 // prop value enum
@@ -190,7 +193,7 @@ func (m *MigrateRepoOptions) validateService(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this migrate repo options based on context it is used
-func (m *MigrateRepoOptions) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *MigrateRepoOptions) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

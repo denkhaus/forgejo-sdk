@@ -78,7 +78,7 @@ func (m *TopicResponse) validateUpdated(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this topic response based on context it is used
-func (m *TopicResponse) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *TopicResponse) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

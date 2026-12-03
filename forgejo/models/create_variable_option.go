@@ -46,7 +46,7 @@ func (m *CreateVariableOption) validateValue(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this create variable option based on context it is used
-func (m *CreateVariableOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CreateVariableOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

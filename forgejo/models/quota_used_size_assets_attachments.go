@@ -22,12 +22,12 @@ type QuotaUsedSizeAssetsAttachments struct {
 }
 
 // Validate validates this quota used size assets attachments
-func (m *QuotaUsedSizeAssetsAttachments) Validate(formats strfmt.Registry) error {
+func (m *QuotaUsedSizeAssetsAttachments) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this quota used size assets attachments based on context it is used
-func (m *QuotaUsedSizeAssetsAttachments) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *QuotaUsedSizeAssetsAttachments) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

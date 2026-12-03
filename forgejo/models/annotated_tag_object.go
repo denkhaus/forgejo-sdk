@@ -25,12 +25,12 @@ type AnnotatedTagObject struct {
 }
 
 // Validate validates this annotated tag object
-func (m *AnnotatedTagObject) Validate(formats strfmt.Registry) error {
+func (m *AnnotatedTagObject) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this annotated tag object based on context it is used
-func (m *AnnotatedTagObject) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *AnnotatedTagObject) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

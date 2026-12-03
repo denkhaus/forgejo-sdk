@@ -99,7 +99,7 @@ func (m *Hook) validateUpdated(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this hook based on context it is used
-func (m *Hook) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *Hook) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

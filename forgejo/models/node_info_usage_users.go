@@ -25,12 +25,12 @@ type NodeInfoUsageUsers struct {
 }
 
 // Validate validates this node info usage users
-func (m *NodeInfoUsageUsers) Validate(formats strfmt.Registry) error {
+func (m *NodeInfoUsageUsers) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this node info usage users based on context it is used
-func (m *NodeInfoUsageUsers) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *NodeInfoUsageUsers) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

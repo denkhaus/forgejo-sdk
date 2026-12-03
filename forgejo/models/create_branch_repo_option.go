@@ -20,7 +20,6 @@ type CreateBranchRepoOption struct {
 	// Required: true
 	BranchName *string `json:"new_branch_name"`
 
-	// Deprecated: true
 	// Name of the old branch to create from
 	OldBranchName string `json:"old_branch_name,omitempty"`
 
@@ -52,7 +51,7 @@ func (m *CreateBranchRepoOption) validateBranchName(formats strfmt.Registry) err
 }
 
 // ContextValidate validates this create branch repo option based on context it is used
-func (m *CreateBranchRepoOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CreateBranchRepoOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

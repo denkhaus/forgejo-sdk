@@ -11,6 +11,7 @@ import (
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/jsonutils"
 	"github.com/go-openapi/swag/typeutils"
+	"github.com/go-openapi/validate"
 )
 
 // RepoTransfer RepoTransfer represents a pending repo transfer
@@ -56,8 +57,8 @@ func (m *RepoTransfer) validateTeams(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.Teams); i++ {
-		if typeutils.IsZero(m.Teams[i]) { // not required
-			continue
+		if m.Teams[i] == nil {
+			return validate.Required("teams"+"."+strconv.Itoa(i), "body", m.Teams[i])
 		}
 
 		if m.Teams[i] != nil {
@@ -155,7 +156,7 @@ func (m *RepoTransfer) contextValidateTeams(ctx context.Context, formats strfmt.
 		if m.Teams[i] != nil {
 
 			if typeutils.IsZero(m.Teams[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Teams[i].ContextValidate(ctx, formats); err != nil {

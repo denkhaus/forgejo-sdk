@@ -107,7 +107,7 @@ func (m *ActionArtifact) validateUpdatedAt(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this action artifact based on context it is used
-func (m *ActionArtifact) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *ActionArtifact) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

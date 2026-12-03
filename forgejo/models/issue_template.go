@@ -11,6 +11,7 @@ import (
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/jsonutils"
 	"github.com/go-openapi/swag/typeutils"
+	"github.com/go-openapi/validate"
 )
 
 // IssueTemplate IssueTemplate represents an issue template for a repository
@@ -67,8 +68,8 @@ func (m *IssueTemplate) validateFields(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.Fields); i++ {
-		if typeutils.IsZero(m.Fields[i]) { // not required
-			continue
+		if m.Fields[i] == nil {
+			return validate.Required("body"+"."+strconv.Itoa(i), "body", m.Fields[i])
 		}
 
 		if m.Fields[i] != nil {
@@ -137,7 +138,7 @@ func (m *IssueTemplate) contextValidateFields(ctx context.Context, formats strfm
 		if m.Fields[i] != nil {
 
 			if typeutils.IsZero(m.Fields[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Fields[i].ContextValidate(ctx, formats); err != nil {

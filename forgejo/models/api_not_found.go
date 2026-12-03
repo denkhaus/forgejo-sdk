@@ -25,12 +25,12 @@ type APINotFound struct {
 }
 
 // Validate validates this API not found
-func (m *APINotFound) Validate(formats strfmt.Registry) error {
+func (m *APINotFound) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this API not found based on context it is used
-func (m *APINotFound) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *APINotFound) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

@@ -11,6 +11,7 @@ import (
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/jsonutils"
 	"github.com/go-openapi/swag/typeutils"
+	"github.com/go-openapi/validate"
 )
 
 // WikiCommitList WikiCommitList commit/revision list
@@ -45,8 +46,8 @@ func (m *WikiCommitList) validateWikiCommits(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.WikiCommits); i++ {
-		if typeutils.IsZero(m.WikiCommits[i]) { // not required
-			continue
+		if m.WikiCommits[i] == nil {
+			return validate.Required("commits"+"."+strconv.Itoa(i), "body", m.WikiCommits[i])
 		}
 
 		if m.WikiCommits[i] != nil {
@@ -90,7 +91,7 @@ func (m *WikiCommitList) contextValidateWikiCommits(ctx context.Context, formats
 		if m.WikiCommits[i] != nil {
 
 			if typeutils.IsZero(m.WikiCommits[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.WikiCommits[i].ContextValidate(ctx, formats); err != nil {

@@ -112,7 +112,7 @@ func (m *ActionRunner) validateStatus(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this action runner based on context it is used
-func (m *ActionRunner) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *ActionRunner) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

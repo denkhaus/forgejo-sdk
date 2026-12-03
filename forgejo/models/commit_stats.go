@@ -25,12 +25,12 @@ type CommitStats struct {
 }
 
 // Validate validates this commit stats
-func (m *CommitStats) Validate(formats strfmt.Registry) error {
+func (m *CommitStats) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this commit stats based on context it is used
-func (m *CommitStats) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CommitStats) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

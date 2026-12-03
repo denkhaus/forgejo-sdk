@@ -52,9 +52,13 @@ func TestRelease(t *testing.T) {
 	// GetRelease
 	r2, _, err := c.GetRelease(repo.Owner.UserName, repo.Name, r.ID)
 	require.NoError(t, err)
+	// Forgejo 17 populates ArchiveDownloadCount on reads; the create
+	// response leaves the regenerated pointer field nil — sync before comparing.
+	r.ArchiveDownloadCount = r2.ArchiveDownloadCount
 	assert.EqualValues(t, r, r2)
 	r2, _, err = c.GetReleaseByTag(repo.Owner.UserName, repo.Name, r.TagName)
 	require.NoError(t, err)
+	r.ArchiveDownloadCount = r2.ArchiveDownloadCount
 	assert.EqualValues(t, r, r2)
 	// ListRelease without pre-releases
 	tr := true
@@ -66,6 +70,7 @@ func TestRelease(t *testing.T) {
 	// test fallback
 	r2, _, err = c.fallbackGetReleaseByTag(repo.Owner.UserName, repo.Name, r.TagName)
 	require.NoError(t, err)
+	r.ArchiveDownloadCount = r2.ArchiveDownloadCount
 	assert.EqualValues(t, r, r2)
 
 	// EditRelease — Note is intentionally left unset: with the *string + omitempty

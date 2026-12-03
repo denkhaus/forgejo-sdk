@@ -19,12 +19,12 @@ type ReplaceFlagsOption struct {
 }
 
 // Validate validates this replace flags option
-func (m *ReplaceFlagsOption) Validate(formats strfmt.Registry) error {
+func (m *ReplaceFlagsOption) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this replace flags option based on context it is used
-func (m *ReplaceFlagsOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *ReplaceFlagsOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

@@ -69,7 +69,7 @@ func (m *AddTimeOption) validateTime(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this add time option based on context it is used
-func (m *AddTimeOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *AddTimeOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

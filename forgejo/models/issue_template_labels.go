@@ -14,11 +14,11 @@ import (
 type IssueTemplateLabels []string
 
 // Validate validates this issue template labels
-func (m IssueTemplateLabels) Validate(formats strfmt.Registry) error {
+func (m IssueTemplateLabels) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this issue template labels based on context it is used
-func (m IssueTemplateLabels) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m IssueTemplateLabels) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

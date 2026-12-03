@@ -22,12 +22,12 @@ type APIRepoArchivedError struct {
 }
 
 // Validate validates this API repo archived error
-func (m *APIRepoArchivedError) Validate(formats strfmt.Registry) error {
+func (m *APIRepoArchivedError) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this API repo archived error based on context it is used
-func (m *APIRepoArchivedError) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *APIRepoArchivedError) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

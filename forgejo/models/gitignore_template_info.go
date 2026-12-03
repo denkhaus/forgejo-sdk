@@ -22,12 +22,12 @@ type GitignoreTemplateInfo struct {
 }
 
 // Validate validates this gitignore template info
-func (m *GitignoreTemplateInfo) Validate(formats strfmt.Registry) error {
+func (m *GitignoreTemplateInfo) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this gitignore template info based on context it is used
-func (m *GitignoreTemplateInfo) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *GitignoreTemplateInfo) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

@@ -19,12 +19,12 @@ type ServerVersion struct {
 }
 
 // Validate validates this server version
-func (m *ServerVersion) Validate(formats strfmt.Registry) error {
+func (m *ServerVersion) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this server version based on context it is used
-func (m *ServerVersion) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *ServerVersion) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

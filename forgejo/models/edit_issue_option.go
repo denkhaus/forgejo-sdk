@@ -93,7 +93,7 @@ func (m *EditIssueOption) validateUpdated(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this edit issue option based on context it is used
-func (m *EditIssueOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *EditIssueOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

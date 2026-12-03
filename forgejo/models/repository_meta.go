@@ -28,12 +28,12 @@ type RepositoryMeta struct {
 }
 
 // Validate validates this repository meta
-func (m *RepositoryMeta) Validate(formats strfmt.Registry) error {
+func (m *RepositoryMeta) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this repository meta based on context it is used
-func (m *RepositoryMeta) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *RepositoryMeta) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

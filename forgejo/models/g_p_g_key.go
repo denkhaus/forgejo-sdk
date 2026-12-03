@@ -105,8 +105,8 @@ func (m *GPGKey) validateEmails(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.Emails); i++ {
-		if typeutils.IsZero(m.Emails[i]) { // not required
-			continue
+		if m.Emails[i] == nil {
+			return validate.Required("emails"+"."+strconv.Itoa(i), "body", m.Emails[i])
 		}
 
 		if m.Emails[i] != nil {
@@ -147,8 +147,8 @@ func (m *GPGKey) validateSubsKey(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.SubsKey); i++ {
-		if typeutils.IsZero(m.SubsKey[i]) { // not required
-			continue
+		if m.SubsKey[i] == nil {
+			return validate.Required("subkeys"+"."+strconv.Itoa(i), "body", m.SubsKey[i])
 		}
 
 		if m.SubsKey[i] != nil {
@@ -196,7 +196,7 @@ func (m *GPGKey) contextValidateEmails(ctx context.Context, formats strfmt.Regis
 		if m.Emails[i] != nil {
 
 			if typeutils.IsZero(m.Emails[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Emails[i].ContextValidate(ctx, formats); err != nil {
@@ -225,7 +225,7 @@ func (m *GPGKey) contextValidateSubsKey(ctx context.Context, formats strfmt.Regi
 		if m.SubsKey[i] != nil {
 
 			if typeutils.IsZero(m.SubsKey[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.SubsKey[i].ContextValidate(ctx, formats); err != nil {

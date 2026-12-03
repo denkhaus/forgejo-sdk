@@ -121,7 +121,7 @@ func (m *IssueFormField) contextValidateVisible(ctx context.Context, formats str
 	for i := 0; i < len(m.Visible); i++ {
 
 		if typeutils.IsZero(m.Visible[i]) { // not required
-			return nil
+			continue
 		}
 
 		if err := m.Visible[i].ContextValidate(ctx, formats); err != nil {

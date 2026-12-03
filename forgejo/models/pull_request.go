@@ -219,8 +219,8 @@ func (m *PullRequest) validateAssignees(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.Assignees); i++ {
-		if typeutils.IsZero(m.Assignees[i]) { // not required
-			continue
+		if m.Assignees[i] == nil {
+			return validate.Required("assignees"+"."+strconv.Itoa(i), "body", m.Assignees[i])
 		}
 
 		if m.Assignees[i] != nil {
@@ -285,8 +285,8 @@ func (m *PullRequest) validateLabels(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.Labels); i++ {
-		if typeutils.IsZero(m.Labels[i]) { // not required
-			continue
+		if m.Labels[i] == nil {
+			return validate.Required("labels"+"."+strconv.Itoa(i), "body", m.Labels[i])
 		}
 
 		if m.Labels[i] != nil {
@@ -327,8 +327,8 @@ func (m *PullRequest) validateRequestedReviewers(formats strfmt.Registry) error 
 	}
 
 	for i := 0; i < len(m.RequestedReviewers); i++ {
-		if typeutils.IsZero(m.RequestedReviewers[i]) { // not required
-			continue
+		if m.RequestedReviewers[i] == nil {
+			return validate.Required("requested_reviewers"+"."+strconv.Itoa(i), "body", m.RequestedReviewers[i])
 		}
 
 		if m.RequestedReviewers[i] != nil {
@@ -357,8 +357,8 @@ func (m *PullRequest) validateRequestedReviewersTeams(formats strfmt.Registry) e
 	}
 
 	for i := 0; i < len(m.RequestedReviewersTeams); i++ {
-		if typeutils.IsZero(m.RequestedReviewersTeams[i]) { // not required
-			continue
+		if m.RequestedReviewersTeams[i] == nil {
+			return validate.Required("requested_reviewers_teams"+"."+strconv.Itoa(i), "body", m.RequestedReviewersTeams[i])
 		}
 
 		if m.RequestedReviewersTeams[i] != nil {
@@ -613,7 +613,7 @@ func (m *PullRequest) contextValidateAssignees(ctx context.Context, formats strf
 		if m.Assignees[i] != nil {
 
 			if typeutils.IsZero(m.Assignees[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Assignees[i].ContextValidate(ctx, formats); err != nil {
@@ -642,7 +642,7 @@ func (m *PullRequest) contextValidateLabels(ctx context.Context, formats strfmt.
 		if m.Labels[i] != nil {
 
 			if typeutils.IsZero(m.Labels[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Labels[i].ContextValidate(ctx, formats); err != nil {
@@ -671,7 +671,7 @@ func (m *PullRequest) contextValidateRequestedReviewers(ctx context.Context, for
 		if m.RequestedReviewers[i] != nil {
 
 			if typeutils.IsZero(m.RequestedReviewers[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.RequestedReviewers[i].ContextValidate(ctx, formats); err != nil {
@@ -700,7 +700,7 @@ func (m *PullRequest) contextValidateRequestedReviewersTeams(ctx context.Context
 		if m.RequestedReviewersTeams[i] != nil {
 
 			if typeutils.IsZero(m.RequestedReviewersTeams[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.RequestedReviewersTeams[i].ContextValidate(ctx, formats); err != nil {

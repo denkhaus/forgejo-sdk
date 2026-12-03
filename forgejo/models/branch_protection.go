@@ -35,7 +35,7 @@ type BranchProtection struct {
 	// block on rejected reviews
 	BlockOnRejectedReviews bool `json:"block_on_rejected_reviews,omitempty"`
 
-	// Deprecated: true
+	// branch name
 	BranchName string `json:"branch_name,omitempty"`
 
 	// created
@@ -144,7 +144,7 @@ func (m *BranchProtection) validateUpdated(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this branch protection based on context it is used
-func (m *BranchProtection) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *BranchProtection) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

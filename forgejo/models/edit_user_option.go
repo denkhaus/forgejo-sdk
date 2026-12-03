@@ -106,7 +106,7 @@ func (m *EditUserOption) validateEmail(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this edit user option based on context it is used
-func (m *EditUserOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *EditUserOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

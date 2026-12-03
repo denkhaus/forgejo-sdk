@@ -19,12 +19,12 @@ type RepoTopicOptions struct {
 }
 
 // Validate validates this repo topic options
-func (m *RepoTopicOptions) Validate(formats strfmt.Registry) error {
+func (m *RepoTopicOptions) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this repo topic options based on context it is used
-func (m *RepoTopicOptions) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *RepoTopicOptions) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

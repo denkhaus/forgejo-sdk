@@ -25,12 +25,12 @@ type IssueConfigContactLink struct {
 }
 
 // Validate validates this issue config contact link
-func (m *IssueConfigContactLink) Validate(formats strfmt.Registry) error {
+func (m *IssueConfigContactLink) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this issue config contact link based on context it is used
-func (m *IssueConfigContactLink) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *IssueConfigContactLink) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

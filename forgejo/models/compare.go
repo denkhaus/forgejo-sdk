@@ -11,6 +11,7 @@ import (
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/jsonutils"
 	"github.com/go-openapi/swag/typeutils"
+	"github.com/go-openapi/validate"
 )
 
 // Compare Compare represents a comparison between two commits.
@@ -52,8 +53,8 @@ func (m *Compare) validateCommits(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.Commits); i++ {
-		if typeutils.IsZero(m.Commits[i]) { // not required
-			continue
+		if m.Commits[i] == nil {
+			return validate.Required("commits"+"."+strconv.Itoa(i), "body", m.Commits[i])
 		}
 
 		if m.Commits[i] != nil {
@@ -82,8 +83,8 @@ func (m *Compare) validateFiles(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.Files); i++ {
-		if typeutils.IsZero(m.Files[i]) { // not required
-			continue
+		if m.Files[i] == nil {
+			return validate.Required("files"+"."+strconv.Itoa(i), "body", m.Files[i])
 		}
 
 		if m.Files[i] != nil {
@@ -131,7 +132,7 @@ func (m *Compare) contextValidateCommits(ctx context.Context, formats strfmt.Reg
 		if m.Commits[i] != nil {
 
 			if typeutils.IsZero(m.Commits[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Commits[i].ContextValidate(ctx, formats); err != nil {
@@ -160,7 +161,7 @@ func (m *Compare) contextValidateFiles(ctx context.Context, formats strfmt.Regis
 		if m.Files[i] != nil {
 
 			if typeutils.IsZero(m.Files[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Files[i].ContextValidate(ctx, formats); err != nil {

@@ -10,6 +10,7 @@ import (
 	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/typeutils"
+	"github.com/go-openapi/validate"
 )
 
 // QuotaUsedPackageList QuotaUsedPackageList represents a list of packages counting towards a user's quota
@@ -22,8 +23,8 @@ func (m QuotaUsedPackageList) Validate(formats strfmt.Registry) error {
 	var res []error
 
 	for i := 0; i < len(m); i++ {
-		if typeutils.IsZero(m[i]) { // not required
-			continue
+		if m[i] == nil {
+			return validate.Required(strconv.Itoa(i), "body", m[i])
 		}
 
 		if m[i] != nil {
@@ -58,7 +59,7 @@ func (m QuotaUsedPackageList) ContextValidate(ctx context.Context, formats strfm
 		if m[i] != nil {
 
 			if typeutils.IsZero(m[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m[i].ContextValidate(ctx, formats); err != nil {

@@ -14,11 +14,11 @@ import (
 type IssueFormFieldVisible string
 
 // Validate validates this issue form field visible
-func (m IssueFormFieldVisible) Validate(formats strfmt.Registry) error {
+func (m IssueFormFieldVisible) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this issue form field visible based on context it is used
-func (m IssueFormFieldVisible) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m IssueFormFieldVisible) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

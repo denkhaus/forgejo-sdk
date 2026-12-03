@@ -25,12 +25,12 @@ type CreateQuotaRuleOptions struct {
 }
 
 // Validate validates this create quota rule options
-func (m *CreateQuotaRuleOptions) Validate(formats strfmt.Registry) error {
+func (m *CreateQuotaRuleOptions) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this create quota rule options based on context it is used
-func (m *CreateQuotaRuleOptions) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CreateQuotaRuleOptions) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

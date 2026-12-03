@@ -25,12 +25,12 @@ type CreateOAuth2ApplicationOptions struct {
 }
 
 // Validate validates this create o auth2 application options
-func (m *CreateOAuth2ApplicationOptions) Validate(formats strfmt.Registry) error {
+func (m *CreateOAuth2ApplicationOptions) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this create o auth2 application options based on context it is used
-func (m *CreateOAuth2ApplicationOptions) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CreateOAuth2ApplicationOptions) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

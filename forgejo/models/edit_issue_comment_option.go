@@ -66,7 +66,7 @@ func (m *EditIssueCommentOption) validateUpdated(formats strfmt.Registry) error 
 }
 
 // ContextValidate validates this edit issue comment option based on context it is used
-func (m *EditIssueCommentOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *EditIssueCommentOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

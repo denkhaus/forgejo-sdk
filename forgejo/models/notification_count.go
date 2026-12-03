@@ -19,12 +19,12 @@ type NotificationCount struct {
 }
 
 // Validate validates this notification count
-func (m *NotificationCount) Validate(formats strfmt.Registry) error {
+func (m *NotificationCount) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this notification count based on context it is used
-func (m *NotificationCount) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *NotificationCount) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

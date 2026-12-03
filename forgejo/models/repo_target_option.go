@@ -62,7 +62,7 @@ func (m *RepoTargetOption) validateOwner(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this repo target option based on context it is used
-func (m *RepoTargetOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *RepoTargetOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

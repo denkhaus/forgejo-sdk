@@ -78,7 +78,7 @@ func (m *Cron) validatePrev(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this cron based on context it is used
-func (m *Cron) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *Cron) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

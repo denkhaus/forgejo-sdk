@@ -31,12 +31,12 @@ type LicenseTemplateInfo struct {
 }
 
 // Validate validates this license template info
-func (m *LicenseTemplateInfo) Validate(formats strfmt.Registry) error {
+func (m *LicenseTemplateInfo) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this license template info based on context it is used
-func (m *LicenseTemplateInfo) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *LicenseTemplateInfo) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

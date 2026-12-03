@@ -25,12 +25,12 @@ type CreateTagProtectionOption struct {
 }
 
 // Validate validates this create tag protection option
-func (m *CreateTagProtectionOption) Validate(formats strfmt.Registry) error {
+func (m *CreateTagProtectionOption) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this create tag protection option based on context it is used
-func (m *CreateTagProtectionOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CreateTagProtectionOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

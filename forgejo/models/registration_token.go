@@ -19,12 +19,12 @@ type RegistrationToken struct {
 }
 
 // Validate validates this registration token
-func (m *RegistrationToken) Validate(formats strfmt.Registry) error {
+func (m *RegistrationToken) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this registration token based on context it is used
-func (m *RegistrationToken) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *RegistrationToken) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

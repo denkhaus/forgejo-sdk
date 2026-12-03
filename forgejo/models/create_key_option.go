@@ -65,7 +65,7 @@ func (m *CreateKeyOption) validateTitle(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this create key option based on context it is used
-func (m *CreateKeyOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CreateKeyOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

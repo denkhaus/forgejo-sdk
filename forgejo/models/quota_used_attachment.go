@@ -137,12 +137,12 @@ type ContainedIn struct {
 }
 
 // Validate validates this contained in
-func (m *ContainedIn) Validate(formats strfmt.Registry) error {
+func (m *ContainedIn) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this contained in based on context it is used
-func (m *ContainedIn) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *ContainedIn) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

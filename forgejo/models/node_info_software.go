@@ -28,12 +28,12 @@ type NodeInfoSoftware struct {
 }
 
 // Validate validates this node info software
-func (m *NodeInfoSoftware) Validate(formats strfmt.Registry) error {
+func (m *NodeInfoSoftware) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this node info software based on context it is used
-func (m *NodeInfoSoftware) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *NodeInfoSoftware) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

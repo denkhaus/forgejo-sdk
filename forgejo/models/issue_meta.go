@@ -5,8 +5,10 @@ package models
 import (
 	"context"
 
+	"github.com/go-openapi/errors"
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/jsonutils"
+	"github.com/go-openapi/validate"
 )
 
 // IssueMeta IssueMeta basic issue information
@@ -15,22 +17,69 @@ import (
 type IssueMeta struct {
 
 	// index
-	Index int64 `json:"index,omitempty"`
+	// Required: true
+	Index *int64 `json:"index"`
 
 	// name
-	Name string `json:"repo,omitempty"`
+	// Required: true
+	Name *string `json:"repo"`
 
 	// owner
-	Owner string `json:"owner,omitempty"`
+	// Required: true
+	Owner *string `json:"owner"`
 }
 
 // Validate validates this issue meta
 func (m *IssueMeta) Validate(formats strfmt.Registry) error {
+	var res []error
+
+	if err := m.validateIndex(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateName(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if err := m.validateOwner(formats); err != nil {
+		res = append(res, err)
+	}
+
+	if len(res) > 0 {
+		return errors.CompositeValidationError(res...)
+	}
+	return nil
+}
+
+func (m *IssueMeta) validateIndex(formats strfmt.Registry) error {
+
+	if err := validate.Required("index", "body", m.Index); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *IssueMeta) validateName(formats strfmt.Registry) error {
+
+	if err := validate.Required("repo", "body", m.Name); err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (m *IssueMeta) validateOwner(formats strfmt.Registry) error {
+
+	if err := validate.Required("owner", "body", m.Owner); err != nil {
+		return err
+	}
+
 	return nil
 }
 
 // ContextValidate validates this issue meta based on context it is used
-func (m *IssueMeta) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *IssueMeta) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

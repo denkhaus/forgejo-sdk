@@ -25,12 +25,12 @@ type GitHook struct {
 }
 
 // Validate validates this git hook
-func (m *GitHook) Validate(formats strfmt.Registry) error {
+func (m *GitHook) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this git hook based on context it is used
-func (m *GitHook) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *GitHook) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

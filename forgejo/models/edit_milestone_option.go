@@ -58,7 +58,7 @@ func (m *EditMilestoneOption) validateDeadline(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this edit milestone option based on context it is used
-func (m *EditMilestoneOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *EditMilestoneOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

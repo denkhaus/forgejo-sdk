@@ -25,12 +25,12 @@ type GeneralUISettings struct {
 }
 
 // Validate validates this general UI settings
-func (m *GeneralUISettings) Validate(formats strfmt.Registry) error {
+func (m *GeneralUISettings) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this general UI settings based on context it is used
-func (m *GeneralUISettings) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *GeneralUISettings) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

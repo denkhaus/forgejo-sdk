@@ -19,12 +19,12 @@ type ActivityPub struct {
 }
 
 // Validate validates this activity pub
-func (m *ActivityPub) Validate(formats strfmt.Registry) error {
+func (m *ActivityPub) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this activity pub based on context it is used
-func (m *ActivityPub) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *ActivityPub) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

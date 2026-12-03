@@ -167,8 +167,8 @@ func (m *Issue) validateAssignees(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.Assignees); i++ {
-		if typeutils.IsZero(m.Assignees[i]) { // not required
-			continue
+		if m.Assignees[i] == nil {
+			return validate.Required("assignees"+"."+strconv.Itoa(i), "body", m.Assignees[i])
 		}
 
 		if m.Assignees[i] != nil {
@@ -197,8 +197,8 @@ func (m *Issue) validateAttachments(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.Attachments); i++ {
-		if typeutils.IsZero(m.Attachments[i]) { // not required
-			continue
+		if m.Attachments[i] == nil {
+			return validate.Required("assets"+"."+strconv.Itoa(i), "body", m.Attachments[i])
 		}
 
 		if m.Attachments[i] != nil {
@@ -263,8 +263,8 @@ func (m *Issue) validateLabels(formats strfmt.Registry) error {
 	}
 
 	for i := 0; i < len(m.Labels); i++ {
-		if typeutils.IsZero(m.Labels[i]) { // not required
-			continue
+		if m.Labels[i] == nil {
+			return validate.Required("labels"+"."+strconv.Itoa(i), "body", m.Labels[i])
 		}
 
 		if m.Labels[i] != nil {
@@ -488,7 +488,7 @@ func (m *Issue) contextValidateAssignees(ctx context.Context, formats strfmt.Reg
 		if m.Assignees[i] != nil {
 
 			if typeutils.IsZero(m.Assignees[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Assignees[i].ContextValidate(ctx, formats); err != nil {
@@ -517,7 +517,7 @@ func (m *Issue) contextValidateAttachments(ctx context.Context, formats strfmt.R
 		if m.Attachments[i] != nil {
 
 			if typeutils.IsZero(m.Attachments[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Attachments[i].ContextValidate(ctx, formats); err != nil {
@@ -546,7 +546,7 @@ func (m *Issue) contextValidateLabels(ctx context.Context, formats strfmt.Regist
 		if m.Labels[i] != nil {
 
 			if typeutils.IsZero(m.Labels[i]) { // not required
-				return nil
+				continue
 			}
 
 			if err := m.Labels[i].ContextValidate(ctx, formats); err != nil {

@@ -31,12 +31,12 @@ type QuotaUsedPackage struct {
 }
 
 // Validate validates this quota used package
-func (m *QuotaUsedPackage) Validate(formats strfmt.Registry) error {
+func (m *QuotaUsedPackage) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this quota used package based on context it is used
-func (m *QuotaUsedPackage) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *QuotaUsedPackage) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

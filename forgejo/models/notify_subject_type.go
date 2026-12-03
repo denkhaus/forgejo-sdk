@@ -14,11 +14,11 @@ import (
 type NotifySubjectType string
 
 // Validate validates this notify subject type
-func (m NotifySubjectType) Validate(formats strfmt.Registry) error {
+func (m NotifySubjectType) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this notify subject type based on context it is used
-func (m NotifySubjectType) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m NotifySubjectType) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

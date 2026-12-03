@@ -55,7 +55,7 @@ func (m *CommitMeta) validateCreated(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this commit meta based on context it is used
-func (m *CommitMeta) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CommitMeta) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

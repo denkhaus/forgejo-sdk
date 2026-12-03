@@ -22,12 +22,12 @@ type NewIssuePinsAllowed struct {
 }
 
 // Validate validates this new issue pins allowed
-func (m *NewIssuePinsAllowed) Validate(formats strfmt.Registry) error {
+func (m *NewIssuePinsAllowed) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this new issue pins allowed based on context it is used
-func (m *NewIssuePinsAllowed) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *NewIssuePinsAllowed) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

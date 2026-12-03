@@ -27,6 +27,6 @@ func TestIssueDeadlineV15(t *testing.T) {
 	require.NotNil(t, issue)
 
 	due := strfmt.DateTime(time.Now().Add(48 * time.Hour))
-	_, _, err = c.EditIssueDeadline(repo.Owner.UserName, repo.Name, issue.Index, models.EditDeadlineOption{Deadline: &due})
+	_, _, err = c.EditIssueDeadline(repo.Owner.UserName, repo.Name, issue.Index, models.EditDeadlineOption{Deadline: due})
 	require.NoError(t, err)
 }

@@ -28,12 +28,12 @@ type GeneralAttachmentSettings struct {
 }
 
 // Validate validates this general attachment settings
-func (m *GeneralAttachmentSettings) Validate(formats strfmt.Registry) error {
+func (m *GeneralAttachmentSettings) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this general attachment settings based on context it is used
-func (m *GeneralAttachmentSettings) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *GeneralAttachmentSettings) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

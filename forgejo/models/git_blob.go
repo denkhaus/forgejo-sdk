@@ -31,12 +31,12 @@ type GitBlob struct {
 }
 
 // Validate validates this git blob
-func (m *GitBlob) Validate(formats strfmt.Registry) error {
+func (m *GitBlob) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this git blob based on context it is used
-func (m *GitBlob) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *GitBlob) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

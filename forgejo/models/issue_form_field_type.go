@@ -14,11 +14,11 @@ import (
 type IssueFormFieldType string
 
 // Validate validates this issue form field type
-func (m IssueFormFieldType) Validate(formats strfmt.Registry) error {
+func (m IssueFormFieldType) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this issue form field type based on context it is used
-func (m IssueFormFieldType) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m IssueFormFieldType) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }

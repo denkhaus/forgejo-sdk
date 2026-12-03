@@ -19,7 +19,7 @@ type RegisterRunnerOptions struct {
 	// Description of the runner to register.
 	Description string `json:"description,omitempty"`
 
-	// Register as ephemeral runner https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runner
+	// Register as ephemeral runner https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runners
 	Ephemeral bool `json:"ephemeral,omitempty"`
 
 	// Name of the runner to register. The name of the runner does not have to be unique.
@@ -51,7 +51,7 @@ func (m *RegisterRunnerOptions) validateName(formats strfmt.Registry) error {
 }
 
 // ContextValidate validates this register runner options based on context it is used
-func (m *RegisterRunnerOptions) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *RegisterRunnerOptions) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

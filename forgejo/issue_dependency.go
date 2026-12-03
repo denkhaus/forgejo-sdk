@@ -72,10 +72,11 @@ func (c *Client) CreateIssueDependency(owner, repo string, index int64, opt Crea
 		return nil, err
 	}
 	// API expects IssueMeta with index, owner, and repo fields
+	idx := opt.NewDependency
 	meta := models.IssueMeta{
-		Index: opt.NewDependency,
-		Owner: owner,
-		Name:  repo,
+		Index: &idx,
+		Owner: &owner,
+		Name:  &repo,
 	}
 	body, err := json.Marshal(&meta)
 	if err != nil {
@@ -94,10 +95,11 @@ func (c *Client) RemoveIssueDependency(owner, repo string, index, dependency int
 		return nil, err
 	}
 	// API expects IssueMeta with index, owner, and repo fields in body
+	dep := dependency
 	meta := models.IssueMeta{
-		Index: dependency,
-		Owner: owner,
-		Name:  repo,
+		Index: &dep,
+		Owner: &owner,
+		Name:  &repo,
 	}
 	body, err := json.Marshal(&meta)
 	if err != nil {

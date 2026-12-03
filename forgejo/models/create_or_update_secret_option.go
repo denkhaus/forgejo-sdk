@@ -46,7 +46,7 @@ func (m *CreateOrUpdateSecretOption) validateData(formats strfmt.Registry) error
 }
 
 // ContextValidate validates this create or update secret option based on context it is used
-func (m *CreateOrUpdateSecretOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *CreateOrUpdateSecretOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

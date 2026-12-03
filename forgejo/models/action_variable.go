@@ -28,12 +28,12 @@ type ActionVariable struct {
 }
 
 // Validate validates this action variable
-func (m *ActionVariable) Validate(formats strfmt.Registry) error {
+func (m *ActionVariable) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this action variable based on context it is used
-func (m *ActionVariable) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *ActionVariable) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 

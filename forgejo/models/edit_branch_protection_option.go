@@ -85,12 +85,12 @@ type EditBranchProtectionOption struct {
 }
 
 // Validate validates this edit branch protection option
-func (m *EditBranchProtectionOption) Validate(formats strfmt.Registry) error {
+func (m *EditBranchProtectionOption) Validate(_ strfmt.Registry) error {
 	return nil
 }
 
 // ContextValidate validates this edit branch protection option based on context it is used
-func (m *EditBranchProtectionOption) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
+func (m *EditBranchProtectionOption) ContextValidate(_ context.Context, _ strfmt.Registry) error {
 	return nil
 }
 
