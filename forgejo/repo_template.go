@@ -13,7 +13,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // CreateRepoFromTemplateOption options when creating repository using a template

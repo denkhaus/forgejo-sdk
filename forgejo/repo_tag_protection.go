@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // ListRepoTagProtections lists a repository's tag protections

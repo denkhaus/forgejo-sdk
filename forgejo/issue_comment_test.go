@@ -16,7 +16,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // TestIssueComment creat a issue and test comment creation/edit/deletion on it

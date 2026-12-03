@@ -11,7 +11,7 @@ import (
 	"net/http"
 	"net/url"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // AdminListUserAccessTokens lists all access tokens of the specified user (admin only).

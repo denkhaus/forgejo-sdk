@@ -9,7 +9,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // ApplyRepoDiffPatch applies a diff patch to a repository file and returns the result.

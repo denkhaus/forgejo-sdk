@@ -9,7 +9,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // GetNote returns the note for a given commit (by SHA) in a repository

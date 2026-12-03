@@ -14,7 +14,7 @@ import (
 	"fmt"
 	"strings"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // GetRepoRef get one ref's information of one repository

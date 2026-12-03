@@ -5,7 +5,7 @@
 package forgejo
 
 import (
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // GetMyRunnerRegistrationToken returns a runner registration token for the

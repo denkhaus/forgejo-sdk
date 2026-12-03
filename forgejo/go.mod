@@ -1,4 +1,4 @@
-module codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2
+module github.com/denkhaus/forgejo-sdk/forgejo/v2
 
 go 1.24.0
 

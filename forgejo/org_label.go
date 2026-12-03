@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"net/url"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // ListOrgLabelsOption options for listing an organization's labels

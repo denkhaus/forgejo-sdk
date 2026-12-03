@@ -8,7 +8,7 @@
 
 package forgejo
 
-import "codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+import "github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 
 // GetGlobalUISettings get global ui settings witch are exposed by API
 func (c *Client) GetGlobalUISettings() (*models.GeneralUISettings, *Response, error) {

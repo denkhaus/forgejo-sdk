@@ -8,7 +8,7 @@ import (
 	"bytes"
 	"encoding/json"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // GetMyGPGKeyVerificationToken returns the token to sign for GPG key verification

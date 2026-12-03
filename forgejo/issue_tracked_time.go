@@ -15,7 +15,7 @@ import (
 	"net/url"
 	"time"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // // TrackedTime worked time for an issue / pr

@@ -17,7 +17,7 @@ import (
 	"net/url"
 	"strings"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // FileOptions options for all file APIs

@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // GetRepoSyncForkInfo reports whether a fork's default branch can be synced with its base

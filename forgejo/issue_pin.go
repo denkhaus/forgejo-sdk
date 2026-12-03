@@ -7,7 +7,7 @@ package forgejo
 import (
 	"fmt"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // PinIssue pins an issue to the top of the issue list

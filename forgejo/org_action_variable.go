@@ -17,7 +17,7 @@ import (
 
 	"github.com/go-openapi/strfmt"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // ListOrgActionVariablesOption list action variables options

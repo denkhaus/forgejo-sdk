@@ -11,7 +11,7 @@ package forgejo
 import (
 	"fmt"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // ListCronTaskOptions list options for ListCronTasks

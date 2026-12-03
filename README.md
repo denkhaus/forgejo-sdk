@@ -7,19 +7,19 @@
 ![stars-badge](https://codeberg.org/mvdkleijn/forgejo-sdk/badges/stars.svg)
 ![issues-badge](https://codeberg.org/mvdkleijn/forgejo-sdk/badges/issues/open.svg)
 ![prs-badge](https://codeberg.org/mvdkleijn/forgejo-sdk/badges/pulls/closed.svg)
-[![Go Report Card](https://goreportcard.com/badge/codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2)](https://goreportcard.com/report/codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2)
-[![GoDoc](https://godoc.org/codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2?status.svg)](https://godoc.org/codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2)
+[![Go Report Card](https://goreportcard.com/badge/github.com/denkhaus/forgejo-sdk/forgejo/v2)](https://goreportcard.com/report/github.com/denkhaus/forgejo-sdk/forgejo/v2)
+[![GoDoc](https://godoc.org/github.com/denkhaus/forgejo-sdk/forgejo/v2?status.svg)](https://godoc.org/github.com/denkhaus/forgejo-sdk/forgejo/v2)
 
 This project acts as a client SDK implementation written in Go to interact with
 the Forgejo API implementation. For further informations take a look at the current
-[documentation](https://pkg.go.dev/codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2).
+[documentation](https://pkg.go.dev/github.com/denkhaus/forgejo-sdk/forgejo/v2).
 
 Note: function arguments are escaped by the SDK.
 
 ## Use it
 
 ```go
-import "codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2"
+import "github.com/denkhaus/forgejo-sdk/forgejo/v2"
 ```
 
 ## Version Requirements

@@ -12,7 +12,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // ListStargazersOptions options for listing a repository's stargazers

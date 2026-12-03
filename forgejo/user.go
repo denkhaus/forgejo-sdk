@@ -13,7 +13,7 @@ import (
 	"net/url"
 	"strconv"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // GetUserInfo get user info by user's name

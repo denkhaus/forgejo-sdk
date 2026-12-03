@@ -15,7 +15,7 @@ import (
 	"net/http"
 	"strings"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // ListReleasesOptions options for listing repository's releases

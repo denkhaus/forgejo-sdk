@@ -14,7 +14,7 @@ import (
 	"fmt"
 	"net/url"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // ListDeployKeysOptions options for listing a repository's deploy keys

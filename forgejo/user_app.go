@@ -16,7 +16,7 @@ import (
 	"net/url"
 	"reflect"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // AccessTokenScope represents the scope for an access token.

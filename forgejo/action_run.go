@@ -5,7 +5,7 @@
 package forgejo
 
 import (
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // GetActionsRun returns the workflow run associated with the request's actions

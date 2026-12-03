@@ -12,7 +12,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // GetWatchedRepos list all the watched repos of user

@@ -12,7 +12,7 @@ import (
 	"bytes"
 	"encoding/json"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // UserSettingsOptions represents options to change user settings

@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"net/http"
 
-	"codeberg.org/mvdkleijn/forgejo-sdk/forgejo/v2/models"
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // ListQuotaUsedOption options for listing quota-used resources (artifacts, attachments, packages)
