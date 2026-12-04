@@ -47,7 +47,7 @@ to list them all). Logic lives in `scripts/*.nu`; recipes stay thin wrappers.
   across suite runs (accumulated orgs/notifications break isolation).
 - **The suite always stops the instance** — including on failure
   (`scripts/run_tests.nu` keeps the exit code through shutdown).
-- **GOWORK=off everywhere** — Makefile/just/CI pin it; the SDK must build
+- **GOWORK=off everywhere** — just/CI pin it; the SDK must build
   identically inside and outside a dev workspace.
 - **Scripts** are Nushell (`.nu`) only — create/use `.nu` scripts, not Python
   or bash. Every `scripts/*.nu` is gated by lint-nu (`just lint`, pre-commit).

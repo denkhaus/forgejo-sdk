@@ -8,7 +8,6 @@ import (
 	"log"
 	"testing"
 
-	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
@@ -56,7 +55,7 @@ func TestRepoActionRuns(t *testing.T) {
 	if jobLogs2 != nil {
 		jobLogs2.Close()
 	}
-	assert.Error(t, err)
+	require.Error(t, err)
 
 	// job detail of a non-existent job -> error
 	_, _, err = c.GetActionRunJob(owner, name, 999999)

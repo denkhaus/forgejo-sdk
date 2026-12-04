@@ -72,12 +72,16 @@ def start-instance [] {
     ^$bin migrate -c $conf
     ^$bin admin user create --username=test01 --password=test01 --email=test01@forgejo.org --admin=true --must-change-password=false --access-token -c $conf
 
-    # boot the web server in the background; `exec` makes the detached nu
-    # process BE the server, so the pid recorded here is the server itself.
-    # stdio goes to a log file — inherited pipes would keep this script alive
-    # for as long as the server runs.
+    # boot the web server DETACHED from this script's lifetime. A nushell
+    # `&` job must NOT be used here: nushell's job tracking blocks the
+    # script until a backgrounded `exec`-child exits — for a server that
+    # means forever (repro'd: parent never returns; hang, not slowness).
+    # sh + nohup sidesteps nushell job control entirely: sh exits right
+    # after backgrounding, the server reparents to init, stdio goes to the
+    # log file. The pid below is found by ps (the nohup'd child IS the
+    # server binary).
     let log = ($root | path join $work 'forgejo.log')
-    ^nu -c $'exec ($bin) web -c ($conf)' out> $log err> $log &
+    ^sh -c $'nohup ($bin) web -c ($conf) >> ($log) 2>&1 &'
     # poll for the server process — the wrapper needs a moment to exec
     mut pid = 0
     for i in 1..20 {

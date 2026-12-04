@@ -22,5 +22,7 @@ down:
     @cd {{ ROOT }} && nu scripts/test_instance.nu stop
 
 # Run the Go test suite against an ALREADY RUNNING instance (no lifecycle).
+# Same env exports as scripts/run_tests.nu — the tests read them with no
+# fallback (forgejo/main_test.go).
 test:
-    @cd {{ ROOT }} && GOWORK=off sh -c 'cd forgejo && go test -race -cover -coverprofile coverage.out'
+    @cd {{ ROOT }} && GOWORK=off FORGEJO_SDK_TEST_URL=http://localhost:3000 FORGEJO_SDK_TEST_USERNAME=test01 FORGEJO_SDK_TEST_PASSWORD=test01 sh -c 'cd forgejo && go test -race -cover -coverprofile coverage.out'
