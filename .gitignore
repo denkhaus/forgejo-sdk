@@ -39,4 +39,4 @@ swagger.v1.json
 .codegraph/
 
 # stray test output logs
-sdktest*.log
+sdktest*.log*.code-workspace
