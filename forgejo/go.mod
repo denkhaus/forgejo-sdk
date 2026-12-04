@@ -2,8 +2,6 @@ module github.com/denkhaus/forgejo-sdk/forgejo/v2
 
 go 1.24.0
 
-toolchain go1.24.10
-
 require (
 	github.com/42wim/httpsig v1.2.3
 	github.com/davidmz/go-pageant v1.0.2
