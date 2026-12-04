@@ -1,6 +1,6 @@
 module github.com/denkhaus/forgejo-sdk/forgejo/v2
 
-go 1.23.0
+go 1.24.0
 
 toolchain go1.24.10
 
