@@ -5,14 +5,19 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
 
+# Aligned with forgejo-cli's ci.yml (ADR-0004): no `container:` — jobs run
+# directly on the runner's ubuntu-latest image (catthehacker act-24.04, has
+# node/docker/git/curl). A previous `container: act-22.04` line failed fast
+# (~30-56s) on this runner in every run; the CLI's container-less shape is the
+# proven one. Separate jobs so a failure's commit-status context names the step.
+env:
+  GOPROXY: "https://proxy.golang.org,direct"
+  GO111MODULE: "on"
+  HTTP_PROXY: ""
+
 jobs:
-  testing:
+  vet:
     runs-on: ubuntu-latest
-    container: catthehacker/ubuntu:act-22.04
-    env:
-      GOPROXY: "https://proxy.golang.org,direct"
-      GO111MODULE: "on"
-      HTTP_PROXY: ""
     steps:
       - uses: actions/checkout@v4
       - name: Install mise + tools (versions pinned in mise.toml)
@@ -24,17 +29,53 @@ jobs:
         run: |
           curl -L https://mise.run | sh
           export GITHUB_TOKEN="$GH_TOOL_TOKEN"
-          # Scoped install: CI needs go/just/nushell only (the forgejo test
-          # suite recipe runs nu scripts; gofumpt/golangci-lint are go run
-          # invocation-pinned and need no mise entry). Tools declared with a
-          # backend prefix in mise.toml must be installed by that full
-          # identity ("github:...") — a bare registry name resolves a
-          # different backend and leaves the shim unactivated.
+          # Scoped install: CI needs go/just/nushell only (the lint recipes
+          # run nu scripts; gofumpt/golangci-lint are go run invocation-pinned
+          # and need no mise entry).
           "$HOME/.local/bin/mise" install go just "github:nushell/nushell"
           echo "$HOME/.local/share/mise/shims" >> "$GITHUB_PATH"
       - run: just go vet
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mise + tools (versions pinned in mise.toml)
+        env:
+          GH_TOOL_TOKEN: ${{ secrets.ACTIONS_STEP_PROXY_TOKEN }}
+        run: |
+          curl -L https://mise.run | sh
+          export GITHUB_TOKEN="$GH_TOOL_TOKEN"
+          "$HOME/.local/bin/mise" install go just "github:nushell/nushell"
+          echo "$HOME/.local/share/mise/shims" >> "$GITHUB_PATH"
       - run: just lint go
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mise + tools (versions pinned in mise.toml)
+        env:
+          GH_TOOL_TOKEN: ${{ secrets.ACTIONS_STEP_PROXY_TOKEN }}
+        run: |
+          curl -L https://mise.run | sh
+          export GITHUB_TOKEN="$GH_TOOL_TOKEN"
+          "$HOME/.local/bin/mise" install go just "github:nushell/nushell"
+          echo "$HOME/.local/share/mise/shims" >> "$GITHUB_PATH"
       - run: just go build
+
+  testing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mise + tools (versions pinned in mise.toml)
+        env:
+          GH_TOOL_TOKEN: ${{ secrets.ACTIONS_STEP_PROXY_TOKEN }}
+        run: |
+          curl -L https://mise.run | sh
+          export GITHUB_TOKEN="$GH_TOOL_TOKEN"
+          "$HOME/.local/bin/mise" install go just "github:nushell/nushell"
+          echo "$HOME/.local/share/mise/shims" >> "$GITHUB_PATH"
       # `just forgejo` is self-contained: it downloads the forgejo binary
       # (release pinned in scripts/test_instance.nu, cached in test-cache/),
       # boots it on localhost:3000, waits for readiness, runs the suite and
