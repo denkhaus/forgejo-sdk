@@ -1,0 +1,11 @@
+# Project toolchain — every tool mise-managed, nothing global.
+# go is pinned to the go.mod `go` directive; the rest follow the
+# project-bootstrap defaults (pin exact versions once the stack settles).
+[tools]
+"go" = "1.24.0"              # keep aligned with forgejo/go.mod
+"just" = "latest"            # justfile — dev-cycle entry points
+"github:nushell/nushell" = "0.117.0"  # the project's scripting language
+"github:evilmartians/lefthook" = "latest"  # git lifecycle hooks
+"cargo:seeds" = "latest"     # git-native issue tracker (.seeds/)
+"cargo:mulch" = "latest"     # expertise management (.mulch/)
+"betterleaks" = "latest"     # secrets scanning (pre-commit gate)

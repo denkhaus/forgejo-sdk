@@ -13,6 +13,8 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // AdminListUsersOptions options for listing admin users
@@ -21,9 +23,9 @@ type AdminListUsersOptions struct {
 }
 
 // AdminListUsers lists all users
-func (c *Client) AdminListUsers(opt AdminListUsersOptions) ([]*User, *Response, error) {
+func (c *Client) AdminListUsers(opt AdminListUsersOptions) ([]*models.User, *Response, error) {
 	opt.setDefaults()
-	users := make([]*User, 0, opt.PageSize)
+	users := make([]*models.User, 0, opt.PageSize)
 	resp, err := c.getParsedResponse("GET", fmt.Sprintf("/admin/users?%s", opt.getURLQuery().Encode()), nil, nil, &users)
 	return users, resp, err
 }
@@ -53,7 +55,7 @@ func (opt CreateUserOption) Validate() error {
 }
 
 // AdminCreateUser create a user
-func (c *Client) AdminCreateUser(opt CreateUserOption) (*User, *Response, error) {
+func (c *Client) AdminCreateUser(opt CreateUserOption) (*models.User, *Response, error) {
 	if err := opt.Validate(); err != nil {
 		return nil, nil, err
 	}
@@ -61,35 +63,13 @@ func (c *Client) AdminCreateUser(opt CreateUserOption) (*User, *Response, error)
 	if err != nil {
 		return nil, nil, err
 	}
-	user := new(User)
+	user := new(models.User)
 	resp, err := c.getParsedResponse("POST", "/admin/users", jsonHeader, bytes.NewReader(body), user)
 	return user, resp, err
 }
 
-// EditUserOption edit user options
-type EditUserOption struct {
-	SourceID                int64        `json:"source_id"`
-	LoginName               string       `json:"login_name"`
-	Email                   *string      `json:"email"`
-	FullName                *string      `json:"full_name"`
-	Password                string       `json:"password"`
-	Description             *string      `json:"description"`
-	MustChangePassword      *bool        `json:"must_change_password"`
-	Website                 *string      `json:"website"`
-	Location                *string      `json:"location"`
-	Active                  *bool        `json:"active"`
-	Admin                   *bool        `json:"admin"`
-	AllowGitHook            *bool        `json:"allow_git_hook"`
-	AllowImportLocal        *bool        `json:"allow_import_local"`
-	MaxRepoCreation         *int         `json:"max_repo_creation"`
-	ProhibitLogin           *bool        `json:"prohibit_login"`
-	AllowCreateOrganization *bool        `json:"allow_create_organization"`
-	Restricted              *bool        `json:"restricted"`
-	Visibility              *VisibleType `json:"visibility"`
-}
-
 // AdminEditUser modify user informations
-func (c *Client) AdminEditUser(user string, opt EditUserOption) (*Response, error) {
+func (c *Client) AdminEditUser(user string, opt models.EditUserOption) (*Response, error) {
 	if err := escapeValidatePathSegments(&user); err != nil {
 		return nil, err
 	}
@@ -111,7 +91,7 @@ func (c *Client) AdminDeleteUser(user string) (*Response, error) {
 }
 
 // AdminCreateUserPublicKey adds a public key for the user
-func (c *Client) AdminCreateUserPublicKey(user string, opt CreateKeyOption) (*PublicKey, *Response, error) {
+func (c *Client) AdminCreateUserPublicKey(user string, opt CreateKeyOption) (*models.PublicKey, *Response, error) {
 	if err := escapeValidatePathSegments(&user); err != nil {
 		return nil, nil, err
 	}
@@ -119,7 +99,7 @@ func (c *Client) AdminCreateUserPublicKey(user string, opt CreateKeyOption) (*Pu
 	if err != nil {
 		return nil, nil, err
 	}
-	key := new(PublicKey)
+	key := new(models.PublicKey)
 	resp, err := c.getParsedResponse("POST", fmt.Sprintf("/admin/users/%s/keys", user), jsonHeader, bytes.NewReader(body), key)
 	return key, resp, err
 }

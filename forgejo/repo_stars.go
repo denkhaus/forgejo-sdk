@@ -11,6 +11,8 @@ package forgejo
 import (
 	"fmt"
 	"net/http"
+
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // ListStargazersOptions options for listing a repository's stargazers
@@ -19,29 +21,29 @@ type ListStargazersOptions struct {
 }
 
 // ListRepoStargazers list a repository's stargazers
-func (c *Client) ListRepoStargazers(user, repo string, opt ListStargazersOptions) ([]*User, *Response, error) {
+func (c *Client) ListRepoStargazers(user, repo string, opt ListStargazersOptions) ([]*models.User, *Response, error) {
 	if err := escapeValidatePathSegments(&user, &repo); err != nil {
 		return nil, nil, err
 	}
 	opt.setDefaults()
-	stargazers := make([]*User, 0, opt.PageSize)
+	stargazers := make([]*models.User, 0, opt.PageSize)
 	resp, err := c.getParsedResponse("GET", fmt.Sprintf("/repos/%s/%s/stargazers?%s", user, repo, opt.getURLQuery().Encode()), nil, nil, &stargazers)
 	return stargazers, resp, err
 }
 
 // GetStarredRepos returns the repos that the given user has starred
-func (c *Client) GetStarredRepos(user string) ([]*Repository, *Response, error) {
+func (c *Client) GetStarredRepos(user string) ([]*models.Repository, *Response, error) {
 	if err := escapeValidatePathSegments(&user); err != nil {
 		return nil, nil, err
 	}
-	repos := make([]*Repository, 0, 10)
+	repos := make([]*models.Repository, 0, 10)
 	resp, err := c.getParsedResponse("GET", fmt.Sprintf("/users/%s/starred", user), jsonHeader, nil, &repos)
 	return repos, resp, err
 }
 
 // GetMyStarredRepos returns the repos that the authenticated user has starred
-func (c *Client) GetMyStarredRepos() ([]*Repository, *Response, error) {
-	repos := make([]*Repository, 0, 10)
+func (c *Client) GetMyStarredRepos() ([]*models.Repository, *Response, error) {
+	repos := make([]*models.Repository, 0, 10)
 	resp, err := c.getParsedResponse("GET", "/user/starred", jsonHeader, nil, &repos)
 	return repos, resp, err
 }

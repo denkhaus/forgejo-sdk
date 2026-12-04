@@ -13,74 +13,16 @@ import (
 	"fmt"
 	"net/url"
 	"strconv"
-	"time"
+
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
-// Identity for a person's identity like an author or committer
-type Identity struct {
-	Name  string `json:"name"`
-	Email string `json:"email"`
-}
-
-// CommitMeta contains meta information of a commit in terms of API.
-type CommitMeta struct {
-	URL     string    `json:"url"`
-	SHA     string    `json:"sha"`
-	Created time.Time `json:"created"`
-}
-
-// CommitUser contains information of a user in the context of a commit.
-type CommitUser struct {
-	Identity
-	Date string `json:"date"`
-}
-
-// RepoCommit contains information of a commit in the context of a repository.
-type RepoCommit struct {
-	URL          string                     `json:"url"`
-	Author       *CommitUser                `json:"author"`
-	Committer    *CommitUser                `json:"committer"`
-	Message      string                     `json:"message"`
-	Tree         *CommitMeta                `json:"tree"`
-	Verification *PayloadCommitVerification `json:"verification"`
-}
-
-// CommitStats contains stats from a Git commit
-type CommitStats struct {
-	Total     int `json:"total"`
-	Additions int `json:"additions"`
-	Deletions int `json:"deletions"`
-}
-
-// Commit contains information generated from a Git commit.
-type Commit struct {
-	*CommitMeta
-	HTMLURL    string                 `json:"html_url"`
-	RepoCommit *RepoCommit            `json:"commit"`
-	Author     *User                  `json:"author"`
-	Committer  *User                  `json:"committer"`
-	Parents    []*CommitMeta          `json:"parents"`
-	Files      []*CommitAffectedFiles `json:"files"`
-	Stats      *CommitStats           `json:"stats"`
-}
-
-// CommitDateOptions store dates for GIT_AUTHOR_DATE and GIT_COMMITTER_DATE
-type CommitDateOptions struct {
-	Author    time.Time `json:"author"`
-	Committer time.Time `json:"committer"`
-}
-
-// CommitAffectedFiles store information about files affected by the commit
-type CommitAffectedFiles struct {
-	Filename string `json:"filename"`
-}
-
 // GetSingleCommit returns a single commit
-func (c *Client) GetSingleCommit(user, repo, commitID string) (*Commit, *Response, error) {
+func (c *Client) GetSingleCommit(user, repo, commitID string) (*models.Commit, *Response, error) {
 	if err := escapeValidatePathSegments(&user, &repo, &commitID); err != nil {
 		return nil, nil, err
 	}
-	commit := new(Commit)
+	commit := new(models.Commit)
 	resp, err := c.getParsedResponse("GET", fmt.Sprintf("/repos/%s/%s/git/commits/%s", user, repo, commitID), nil, nil, &commit)
 	return commit, resp, err
 }
@@ -121,13 +63,13 @@ func (opt *ListCommitOptions) QueryEncode() string {
 }
 
 // ListRepoCommits return list of commits from a repo
-func (c *Client) ListRepoCommits(user, repo string, opt ListCommitOptions) ([]*Commit, *Response, error) {
+func (c *Client) ListRepoCommits(user, repo string, opt ListCommitOptions) ([]*models.Commit, *Response, error) {
 	if err := escapeValidatePathSegments(&user, &repo); err != nil {
 		return nil, nil, err
 	}
 	link, _ := url.Parse(fmt.Sprintf("/repos/%s/%s/commits", user, repo))
 	opt.setDefaults()
-	commits := make([]*Commit, 0, opt.PageSize)
+	commits := make([]*models.Commit, 0, opt.PageSize)
 	link.RawQuery = opt.QueryEncode()
 	resp, err := c.getParsedResponse("GET", link.String(), nil, nil, &commits)
 	return commits, resp, err
@@ -159,7 +101,7 @@ func (c *Client) GetCommitPatch(user, repo, commitID string) ([]byte, *Response,
 	return c.getResponse("GET", fmt.Sprintf("/repos/%s/%s/git/commits/%s.%s", user, repo, commitID, pullRequestDiffTypePatch), nil, nil)
 }
 
-func (c *Client) GetCommitPullRequest(user, repo, commitID string) (*PullRequest, *Response, error) {
+func (c *Client) GetCommitPullRequest(user, repo, commitID string) (*models.PullRequest, *Response, error) {
 	if err := c.checkServerVersionGreaterThanOrEqual(version1_22_0); err != nil {
 		return nil, nil, err
 	}
@@ -168,7 +110,7 @@ func (c *Client) GetCommitPullRequest(user, repo, commitID string) (*PullRequest
 		return nil, nil, err
 	}
 
-	pullRequest := new(PullRequest)
+	pullRequest := new(models.PullRequest)
 	resp, err := c.getParsedResponse("GET", fmt.Sprintf("/repos/%s/%s/commits/%s/pull", user, repo, commitID), nil, nil, pullRequest)
 	return pullRequest, resp, err
 }

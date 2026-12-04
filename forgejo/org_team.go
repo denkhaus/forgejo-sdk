@@ -13,20 +13,9 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/url"
-)
 
-// Team represents a team in an organization
-type Team struct {
-	ID                      int64             `json:"id"`
-	Name                    string            `json:"name"`
-	Description             string            `json:"description"`
-	Organization            *Organization     `json:"organization"`
-	Permission              AccessMode        `json:"permission"`
-	CanCreateOrgRepo        bool              `json:"can_create_org_repo"`
-	IncludesAllRepositories bool              `json:"includes_all_repositories"`
-	Units                   []RepoUnitType    `json:"units"`
-	UnitsMap                map[string]string `json:"units_map"`
-}
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
+)
 
 // RepoUnitType represent all unit types of a repo forgejo currently offer
 type RepoUnitType string
@@ -60,27 +49,27 @@ type ListTeamsOptions struct {
 }
 
 // ListOrgTeams lists all teams of an organization
-func (c *Client) ListOrgTeams(org string, opt ListTeamsOptions) ([]*Team, *Response, error) {
+func (c *Client) ListOrgTeams(org string, opt ListTeamsOptions) ([]*models.Team, *Response, error) {
 	if err := escapeValidatePathSegments(&org); err != nil {
 		return nil, nil, err
 	}
 	opt.setDefaults()
-	teams := make([]*Team, 0, opt.PageSize)
+	teams := make([]*models.Team, 0, opt.PageSize)
 	resp, err := c.getParsedResponse("GET", fmt.Sprintf("/orgs/%s/teams?%s", org, opt.getURLQuery().Encode()), nil, nil, &teams)
 	return teams, resp, err
 }
 
 // ListMyTeams lists all the teams of the current user
-func (c *Client) ListMyTeams(opt *ListTeamsOptions) ([]*Team, *Response, error) {
+func (c *Client) ListMyTeams(opt *ListTeamsOptions) ([]*models.Team, *Response, error) {
 	opt.setDefaults()
-	teams := make([]*Team, 0, opt.PageSize)
+	teams := make([]*models.Team, 0, opt.PageSize)
 	resp, err := c.getParsedResponse("GET", fmt.Sprintf("/user/teams?%s", opt.getURLQuery().Encode()), nil, nil, &teams)
 	return teams, resp, err
 }
 
 // GetTeam gets a team by ID
-func (c *Client) GetTeam(id int64) (*Team, *Response, error) {
-	t := new(Team)
+func (c *Client) GetTeam(id int64) (*models.Team, *Response, error) {
+	t := new(models.Team)
 	resp, err := c.getParsedResponse("GET", fmt.Sprintf("/teams/%d", id), nil, nil, t)
 	return t, resp, err
 }
@@ -104,13 +93,13 @@ func (o SearchTeamsOptions) getURLQuery() url.Values {
 
 // TeamSearchResults is the JSON struct that is returned from Team search API.
 type TeamSearchResults struct {
-	OK    bool    `json:"ok"`
-	Error string  `json:"error"`
-	Data  []*Team `json:"data"`
+	OK    bool           `json:"ok"`
+	Error string         `json:"error"`
+	Data  []*models.Team `json:"data"`
 }
 
 // SearchOrgTeams search for teams in a org.
-func (c *Client) SearchOrgTeams(org string, opt *SearchTeamsOptions) ([]*Team, *Response, error) {
+func (c *Client) SearchOrgTeams(org string, opt *SearchTeamsOptions) ([]*models.Team, *Response, error) {
 	responseBody := TeamSearchResults{}
 	opt.setDefaults()
 	resp, err := c.getParsedResponse("GET", fmt.Sprintf("/orgs/%s/teams/search?%s", org, opt.getURLQuery().Encode()), nil, nil, &responseBody)
@@ -157,7 +146,7 @@ func (opt *CreateTeamOption) Validate() error {
 }
 
 // CreateTeam creates a team for an organization
-func (c *Client) CreateTeam(org string, opt CreateTeamOption) (*Team, *Response, error) {
+func (c *Client) CreateTeam(org string, opt CreateTeamOption) (*models.Team, *Response, error) {
 	if err := escapeValidatePathSegments(&org); err != nil {
 		return nil, nil, err
 	}
@@ -168,7 +157,7 @@ func (c *Client) CreateTeam(org string, opt CreateTeamOption) (*Team, *Response,
 	if err != nil {
 		return nil, nil, err
 	}
-	t := new(Team)
+	t := new(models.Team)
 	resp, err := c.getParsedResponse("POST", fmt.Sprintf("/orgs/%s/teams", org), jsonHeader, bytes.NewReader(body), t)
 	return t, resp, err
 }
@@ -231,19 +220,19 @@ type ListTeamMembersOptions struct {
 }
 
 // ListTeamMembers lists all members of a team
-func (c *Client) ListTeamMembers(id int64, opt ListTeamMembersOptions) ([]*User, *Response, error) {
+func (c *Client) ListTeamMembers(id int64, opt ListTeamMembersOptions) ([]*models.User, *Response, error) {
 	opt.setDefaults()
-	members := make([]*User, 0, opt.PageSize)
+	members := make([]*models.User, 0, opt.PageSize)
 	resp, err := c.getParsedResponse("GET", fmt.Sprintf("/teams/%d/members?%s", id, opt.getURLQuery().Encode()), nil, nil, &members)
 	return members, resp, err
 }
 
 // GetTeamMember gets a member of a team
-func (c *Client) GetTeamMember(id int64, user string) (*User, *Response, error) {
+func (c *Client) GetTeamMember(id int64, user string) (*models.User, *Response, error) {
 	if err := escapeValidatePathSegments(&user); err != nil {
 		return nil, nil, err
 	}
-	m := new(User)
+	m := new(models.User)
 	resp, err := c.getParsedResponse("GET", fmt.Sprintf("/teams/%d/members/%s", id, user), nil, nil, m)
 	return m, resp, err
 }
@@ -272,9 +261,9 @@ type ListTeamRepositoriesOptions struct {
 }
 
 // ListTeamRepositories lists all repositories of a team
-func (c *Client) ListTeamRepositories(id int64, opt ListTeamRepositoriesOptions) ([]*Repository, *Response, error) {
+func (c *Client) ListTeamRepositories(id int64, opt ListTeamRepositoriesOptions) ([]*models.Repository, *Response, error) {
 	opt.setDefaults()
-	repos := make([]*Repository, 0, opt.PageSize)
+	repos := make([]*models.Repository, 0, opt.PageSize)
 	resp, err := c.getParsedResponse("GET", fmt.Sprintf("/teams/%d/repos?%s", id, opt.getURLQuery().Encode()), nil, nil, &repos)
 	return repos, resp, err
 }

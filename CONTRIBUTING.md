@@ -18,7 +18,7 @@ Before starting to write something new for the Forgejo SDK project, please [file
 
 ## Testing redux
 
-Before sending code out for review, run all the tests using `make test`, to make sure the changes don't break other usage. In order to run the test, you'll need a test instance. You can create one using `make test-instance`.
+Before sending code out for review, run all the tests using `just forgejo`, to make sure the changes don't break other usage. In order to run the test, you'll need a test instance — the recipe boots one automatically (download cached in `test-cache/`) and always stops it afterwards. For an iterative loop use `just forgejo up` / `just forgejo test` / `just forgejo down`.
 
 ## Code review
 

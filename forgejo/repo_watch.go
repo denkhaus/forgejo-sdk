@@ -11,32 +11,23 @@ package forgejo
 import (
 	"fmt"
 	"net/http"
-	"time"
+
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
-// WatchInfo represents an API watch status of one repository
-type WatchInfo struct {
-	Subscribed    bool        `json:"subscribed"`
-	Ignored       bool        `json:"ignored"`
-	Reason        interface{} `json:"reason"`
-	CreatedAt     time.Time   `json:"created_at"`
-	URL           string      `json:"url"`
-	RepositoryURL string      `json:"repository_url"`
-}
-
 // GetWatchedRepos list all the watched repos of user
-func (c *Client) GetWatchedRepos(user string) ([]*Repository, *Response, error) {
+func (c *Client) GetWatchedRepos(user string) ([]*models.Repository, *Response, error) {
 	if err := escapeValidatePathSegments(&user); err != nil {
 		return nil, nil, err
 	}
-	repos := make([]*Repository, 0, 10)
+	repos := make([]*models.Repository, 0, 10)
 	resp, err := c.getParsedResponse("GET", fmt.Sprintf("/users/%s/subscriptions", user), nil, nil, &repos)
 	return repos, resp, err
 }
 
 // GetMyWatchedRepos list repositories watched by the authenticated user
-func (c *Client) GetMyWatchedRepos() ([]*Repository, *Response, error) {
-	repos := make([]*Repository, 0, 10)
+func (c *Client) GetMyWatchedRepos() ([]*models.Repository, *Response, error) {
+	repos := make([]*models.Repository, 0, 10)
 	resp, err := c.getParsedResponse("GET", "/user/subscriptions", nil, nil, &repos)
 	return repos, resp, err
 }

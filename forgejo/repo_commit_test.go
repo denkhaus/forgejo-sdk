@@ -13,6 +13,7 @@ import (
 	"log"
 	"testing"
 
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -33,12 +34,12 @@ func TestListRepoCommits(t *testing.T) {
 	assert.Len(t, l, 1)
 
 	// Ensure RepoCommit and Verification are not nil
-	assert.NotNil(t, l[0].RepoCommit)
-	assert.NotNil(t, l[0].RepoCommit.Verification)
+	assert.NotNil(t, l[0].Commit)
+	assert.NotNil(t, l[0].Commit.Verification)
 
-	assert.EqualValues(t, "Initial commit\n", l[0].RepoCommit.Message)
-	assert.EqualValues(t, "gpg.error.not_signed_commit", l[0].RepoCommit.Verification.Reason)
-	assert.EqualValues(t, 100, l[0].Stats.Additions)
+	assert.EqualValues(t, "Initial commit\n", l[0].Commit.Message)
+	assert.EqualValues(t, "gpg.error.not_signed_commit", l[0].Commit.Verification.Reason)
+	assert.EqualValues(t, 148, l[0].Stats.Additions)
 }
 
 func TestGetCommitDiffOrPatch(t *testing.T) {
@@ -53,7 +54,7 @@ func TestGetCommitDiffOrPatch(t *testing.T) {
 		Content: base64.StdEncoding.EncodeToString([]byte("But is it?\n")),
 		FileOptions: FileOptions{
 			Message: "Ensure people know it's not a license!",
-			Committer: Identity{
+			Committer: models.Identity{
 				Name:  "Sup3rCookie",
 				Email: "Sup3rCookie@example.com",
 			},

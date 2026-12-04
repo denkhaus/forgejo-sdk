@@ -45,16 +45,20 @@ func TestRelease(t *testing.T) {
 	assert.EqualValues(t, fmt.Sprintf("%s/api/v1/repos/%s/releases/%d", c.url, repo.FullName, r.ID), r.URL)
 	assert.EqualValues(t, "main", r.Target)
 	assert.EqualValues(t, "yes it's awesome", r.Note)
-	assert.EqualValues(t, c.username, r.Publisher.UserName)
+	assert.EqualValues(t, c.username, r.Author.UserName)
 	rl, _, _ = c.ListReleases(repo.Owner.UserName, repo.Name, ListReleasesOptions{})
 	assert.Len(t, rl, 1)
 
 	// GetRelease
 	r2, _, err := c.GetRelease(repo.Owner.UserName, repo.Name, r.ID)
 	require.NoError(t, err)
+	// Forgejo 17 populates ArchiveDownloadCount on reads; the create
+	// response leaves the regenerated pointer field nil — sync before comparing.
+	r.ArchiveDownloadCount = r2.ArchiveDownloadCount
 	assert.EqualValues(t, r, r2)
 	r2, _, err = c.GetReleaseByTag(repo.Owner.UserName, repo.Name, r.TagName)
 	require.NoError(t, err)
+	r.ArchiveDownloadCount = r2.ArchiveDownloadCount
 	assert.EqualValues(t, r, r2)
 	// ListRelease without pre-releases
 	tr := true
@@ -66,12 +70,15 @@ func TestRelease(t *testing.T) {
 	// test fallback
 	r2, _, err = c.fallbackGetReleaseByTag(repo.Owner.UserName, repo.Name, r.TagName)
 	require.NoError(t, err)
+	r.ArchiveDownloadCount = r2.ArchiveDownloadCount
 	assert.EqualValues(t, r, r2)
 
-	// EditRelease
+	// EditRelease — Note is intentionally left unset: with the *string + omitempty
+	// type, an unset Note is omitted from the PATCH body so the release's existing
+	// notes are preserved (forgejo-cli #138). The assertion below confirms r2.Note
+	// still equals the created release's note.
 	r2, _, err = c.EditRelease(repo.Owner.UserName, repo.Name, r.ID, EditReleaseOption{
 		Title:        "Release Awesome",
-		Note:         "",
 		IsDraft:      OptionalBool(false),
 		IsPrerelease: OptionalBool(false),
 	})

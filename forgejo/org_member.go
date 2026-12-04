@@ -12,6 +12,8 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
+
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 )
 
 // DeleteOrgMembership remove a member from an organization
@@ -29,12 +31,12 @@ type ListOrgMembershipOption struct {
 }
 
 // ListOrgMembership list an organization's members
-func (c *Client) ListOrgMembership(org string, opt ListOrgMembershipOption) ([]*User, *Response, error) {
+func (c *Client) ListOrgMembership(org string, opt ListOrgMembershipOption) ([]*models.User, *Response, error) {
 	if err := escapeValidatePathSegments(&org); err != nil {
 		return nil, nil, err
 	}
 	opt.setDefaults()
-	users := make([]*User, 0, opt.PageSize)
+	users := make([]*models.User, 0, opt.PageSize)
 
 	link, _ := url.Parse(fmt.Sprintf("/orgs/%s/members", org))
 	link.RawQuery = opt.getURLQuery().Encode()
@@ -43,12 +45,12 @@ func (c *Client) ListOrgMembership(org string, opt ListOrgMembershipOption) ([]*
 }
 
 // ListPublicOrgMembership list an organization's members
-func (c *Client) ListPublicOrgMembership(org string, opt ListOrgMembershipOption) ([]*User, *Response, error) {
+func (c *Client) ListPublicOrgMembership(org string, opt ListOrgMembershipOption) ([]*models.User, *Response, error) {
 	if err := escapeValidatePathSegments(&org); err != nil {
 		return nil, nil, err
 	}
 	opt.setDefaults()
-	users := make([]*User, 0, opt.PageSize)
+	users := make([]*models.User, 0, opt.PageSize)
 
 	link, _ := url.Parse(fmt.Sprintf("/orgs/%s/public_members", org))
 	link.RawQuery = opt.getURLQuery().Encode()
@@ -122,22 +124,13 @@ func (c *Client) SetPublicOrgMembership(org, user string, visible bool) (*Respon
 	}
 }
 
-// OrgPermissions represents the permissions for an user in an organization
-type OrgPermissions struct {
-	CanCreateRepository bool `json:"can_create_repository"`
-	CanRead             bool `json:"can_read"`
-	CanWrite            bool `json:"can_write"`
-	IsAdmin             bool `json:"is_admin"`
-	IsOwner             bool `json:"is_owner"`
-}
-
 // GetOrgPermissions returns user permissions for specific organization.
-func (c *Client) GetOrgPermissions(org, user string) (*OrgPermissions, *Response, error) {
+func (c *Client) GetOrgPermissions(org, user string) (*models.OrganizationPermissions, *Response, error) {
 	if err := escapeValidatePathSegments(&org, &user); err != nil {
 		return nil, nil, err
 	}
 
-	perm := &OrgPermissions{}
+	perm := &models.OrganizationPermissions{}
 	resp, err := c.getParsedResponse("GET", fmt.Sprintf("/users/%s/orgs/%s/permissions", user, org), jsonHeader, nil, &perm)
 	if err != nil {
 		return nil, resp, err

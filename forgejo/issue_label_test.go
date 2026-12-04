@@ -12,6 +12,7 @@ import (
 	"log"
 	"testing"
 
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -77,7 +78,7 @@ func TestLabels(t *testing.T) {
 		Description: OptionalString("blueish"),
 	})
 	require.NoError(t, err)
-	assert.EqualValues(t, &Label{
+	assert.EqualValues(t, &models.Label{
 		ID:          labelTwo.ID,
 		Name:        labelTwo.Name,
 		Color:       "0e0175",
@@ -94,10 +95,10 @@ func TestLabels(t *testing.T) {
 	assert.Len(t, issueLabels, 1)
 	assert.EqualValues(t, label, issueLabels[0])
 
-	_, _, err = c.AddIssueLabels(repo.Owner.UserName, repo.Name, issueIndex, IssueLabelsOption{Labels: []int64{labels[0].ID}})
+	_, _, err = c.AddIssueLabels(repo.Owner.UserName, repo.Name, issueIndex, models.IssueLabelsOption{Labels: []any{labels[0].ID}})
 	require.NoError(t, err)
 
-	issueLabels, _, err = c.AddIssueLabels(repo.Owner.UserName, repo.Name, issueIndex, IssueLabelsOption{Labels: []int64{labels[1].ID, labels[2].ID}})
+	issueLabels, _, err = c.AddIssueLabels(repo.Owner.UserName, repo.Name, issueIndex, models.IssueLabelsOption{Labels: []any{labels[1].ID, labels[2].ID}})
 	require.NoError(t, err)
 	assert.Len(t, issueLabels, 3)
 	assert.EqualValues(t, labels, issueLabels)
@@ -105,7 +106,7 @@ func TestLabels(t *testing.T) {
 	labels, _, _ = c.ListRepoLabels(repo.Owner.UserName, repo.Name, ListLabelsOptions{})
 	assert.Len(t, labels, 11)
 
-	issueLabels, _, err = c.ReplaceIssueLabels(repo.Owner.UserName, repo.Name, issueIndex, IssueLabelsOption{Labels: []int64{labels[0].ID, labels[1].ID}})
+	issueLabels, _, err = c.ReplaceIssueLabels(repo.Owner.UserName, repo.Name, issueIndex, models.IssueLabelsOption{Labels: []any{labels[0].ID, labels[1].ID}})
 	require.NoError(t, err)
 	assert.Len(t, issueLabels, 2)
 
@@ -123,4 +124,60 @@ func TestLabels(t *testing.T) {
 	require.NoError(t, err)
 	labels, _, _ = c.ListRepoLabels(repo.Owner.UserName, repo.Name, ListLabelsOptions{})
 	assert.Len(t, labels, 10)
+}
+
+// Test_Labels_Negative covers client-side validation and server-side not-found
+// error paths for both repo labels and issue labels.
+func Test_Labels_Negative(t *testing.T) {
+	log.Println("== Test_Labels_Negative ==")
+	c := newTestClient()
+	repo, err := createTestRepo(t, "LabelNegativeRepo", c)
+	require.NoError(t, err)
+	owner, name := repo.Owner.UserName, repo.Name
+
+	// --- client-side validation (no server round-trip) ---
+	t.Run("CreateLabelOption.Validate", func(t *testing.T) {
+		require.Error(t, CreateLabelOption{Name: "x", Color: "nope"}.Validate())    // bad color
+		require.Error(t, CreateLabelOption{Name: " ", Color: "#00aabb"}.Validate()) // empty name
+		require.NoError(t, CreateLabelOption{Name: "x", Color: "#00aabb"}.Validate())
+		require.NoError(t, CreateLabelOption{Name: "x", Color: "00aabb"}.Validate()) // '#' optional
+	})
+	t.Run("EditLabelOption.Validate", func(t *testing.T) {
+		badColor := "nope"
+		emptyName := "  "
+		require.Error(t, EditLabelOption{Color: &badColor}.Validate())
+		require.Error(t, EditLabelOption{Name: &emptyName}.Validate())
+		require.NoError(t, EditLabelOption{}.Validate()) // nil fields = no-op, valid
+	})
+
+	// --- server-side not-found paths ---
+	const ghostID int64 = 999999
+
+	// repo label operations on a non-existent label id -> error (get/edit)
+	_, _, err = c.GetRepoLabel(owner, name, ghostID)
+	require.Error(t, err)
+	_, _, err = c.EditLabel(owner, name, ghostID, EditLabelOption{})
+	require.Error(t, err)
+	// DeleteLabel is idempotent on a valid repo: a non-existent label id is a
+	// no-op and returns no error.
+	_, err = c.DeleteLabel(owner, name, ghostID)
+	require.NoError(t, err)
+
+	// non-existent repo -> error for get and delete
+	_, _, err = c.GetRepoLabel(owner, "no-such-repo", 1)
+	require.Error(t, err)
+	_, err = c.DeleteLabel(owner, "no-such-repo", ghostID)
+	require.Error(t, err)
+
+	// issue-label operations on a non-existent issue -> error
+	_, _, err = c.GetIssueLabels(owner, name, ghostID, ListLabelsOptions{})
+	require.Error(t, err)
+	_, _, err = c.AddIssueLabels(owner, name, ghostID, models.IssueLabelsOption{Labels: []any{int64(1)}})
+	require.Error(t, err)
+	_, _, err = c.ReplaceIssueLabels(owner, name, ghostID, models.IssueLabelsOption{Labels: []any{int64(1)}})
+	require.Error(t, err)
+	_, err = c.DeleteIssueLabel(owner, name, ghostID, 1)
+	require.Error(t, err)
+	_, err = c.ClearIssueLabels(owner, name, ghostID)
+	require.Error(t, err)
 }

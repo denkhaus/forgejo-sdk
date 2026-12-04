@@ -13,6 +13,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/denkhaus/forgejo-sdk/forgejo/v2/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -32,7 +33,7 @@ func TestRepoBranches(t *testing.T) {
 	assert.Len(t, bl, 3)
 
 	branchNames := make([]string, len(bl))
-	branches := make(map[string]Branch, len(bl))
+	branches := make(map[string]models.Branch, len(bl))
 	for index, branch := range bl {
 		branchNames[index] = branch.Name
 		branches[branch.Name] = *branch
@@ -84,7 +85,7 @@ func TestRepoBranchProtection(t *testing.T) {
 	assert.Empty(t, bpl)
 
 	// CreateBranchProtection
-	bp, _, err := c.CreateBranchProtection(repo.Owner.UserName, repo.Name, CreateBranchProtectionOption{
+	bp, _, err := c.CreateBranchProtection(repo.Owner.UserName, repo.Name, models.CreateBranchProtectionOption{
 		BranchName:              "main",
 		EnablePush:              true,
 		EnablePushWhitelist:     true,
@@ -100,7 +101,7 @@ func TestRepoBranchProtection(t *testing.T) {
 	assert.True(t, bp.EnablePushWhitelist)
 	assert.EqualValues(t, []string{"test01"}, bp.PushWhitelistUsernames)
 
-	bp, _, err = c.CreateBranchProtection(repo.Owner.UserName, repo.Name, CreateBranchProtectionOption{
+	bp, _, err = c.CreateBranchProtection(repo.Owner.UserName, repo.Name, models.CreateBranchProtectionOption{
 		BranchName:              "update",
 		EnablePush:              false,
 		EnableMergeWhitelist:    true,
@@ -119,12 +120,12 @@ func TestRepoBranchProtection(t *testing.T) {
 	assert.EqualValues(t, bpl[0], bp)
 
 	// EditBranchProtection
-	bp, _, err = c.EditBranchProtection(repo.Owner.UserName, repo.Name, bpl[0].BranchName, EditBranchProtectionOption{
-		EnablePush:                  OptionalBool(false),
-		EnablePushWhitelist:         OptionalBool(false),
+	bp, _, err = c.EditBranchProtection(repo.Owner.UserName, repo.Name, bpl[0].BranchName, models.EditBranchProtectionOption{
+		EnablePush:                  false,
+		EnablePushWhitelist:         false,
 		PushWhitelistUsernames:      nil,
-		RequiredApprovals:           OptionalInt64(1),
-		EnableApprovalsWhitelist:    OptionalBool(true),
+		RequiredApprovals:           1,
+		EnableApprovalsWhitelist:    true,
 		ApprovalsWhitelistUsernames: []string{"test01"},
 	})
 	require.NoError(t, err)
@@ -141,7 +142,7 @@ func TestRepoBranchProtection(t *testing.T) {
 	assert.Len(t, bpl, 1)
 }
 
-func prepareBranchTest(t *testing.T, c *Client, repoName string) *Repository {
+func prepareBranchTest(t *testing.T, c *Client, repoName string) *models.Repository {
 	origRepo, err := createTestRepo(t, repoName, c)
 	if !assert.NoError(t, err) { //nolint:testifylint
 		return nil
