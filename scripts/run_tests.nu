@@ -4,6 +4,18 @@
 #   stop instance -> start instance -> wait for readiness -> go test -> stop.
 # The instance is stopped in every path, including test failures.
 
+# Run a nu script via `mise exec -- nu` when mise is on PATH (local dev —
+# pins the nu version, see the stale-ubi-nu gotcha), else via the plain nu
+# on PATH (CI: the runner PATH carries only the mise SHIMS — `mise` itself
+# is not resolvable there, but the shim nu IS the mise-pinned version).
+def run-nu-script [script: string, ...args: string] {
+    if (which mise | is-empty) {
+        ^nu $script ...$args
+    } else {
+        mise exec -- nu $script ...$args
+    }
+}
+
 def ready [] {
     # `complete` does NOT catch nushell built-in errors: a refused
     # connection raises a hard io error that would abort the whole poll
@@ -14,8 +26,8 @@ def ready [] {
 
 def main [] {
     $env.GOWORK = 'off'  # the SDK is self-contained — never inherit the dev workspace
-    mise exec -- nu scripts/test_instance.nu stop
-    mise exec -- nu scripts/test_instance.nu start
+    run-nu-script scripts/test_instance.nu stop
+    run-nu-script scripts/test_instance.nu start
 
     mut ready = false
     for i in 1..30 {
@@ -25,7 +37,7 @@ def main [] {
     }
     if not $ready {
         print -e 'instance did not become ready within 30s'
-        nu scripts/test_instance.nu stop
+        run-nu-script scripts/test_instance.nu stop
         exit 1
     }
 
@@ -46,7 +58,7 @@ def main [] {
     go test -race -cover -v -timeout 20m -coverprofile coverage.out out+err> ../test/test-output.log
     let code = $env.LAST_EXIT_CODE
     cd ..
-    mise exec -- nu scripts/test_instance.nu stop
+    run-nu-script scripts/test_instance.nu stop
     if ($code != 0) {
         # NOTE: relative to the repo root — we already `cd ..` above
         print (open --raw test/test-output.log | lines | last 40 | str join (char newline))

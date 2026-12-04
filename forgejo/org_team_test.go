@@ -213,8 +213,18 @@ func Test_TeamNegative(t *testing.T) {
 			{"empty name", CreateTeamOption{Permission: AccessModeRead}, true},
 			{"invalid permission", CreateTeamOption{Name: "x", Permission: AccessMode("bogus")}, true},
 			{"name too long", CreateTeamOption{Name: longName, Permission: AccessModeAdmin}, true},
-			{"owner normalized to admin", CreateTeamOption{Name: "x", Permission: AccessModeOwner}, false},
-			{"valid admin", CreateTeamOption{Name: "x", Permission: AccessModeAdmin}, false},
+			// Validate requires units or units_map; owner-tier permission is
+			// normalized to admin (asserted explicitly below the table)
+			{"owner normalized to admin", CreateTeamOption{
+				Name:       "x",
+				Permission: AccessModeOwner,
+				UnitsMap:   map[string]string{"repo.code": "read"},
+			}, false},
+			{"valid admin", CreateTeamOption{
+				Name:       "x",
+				Permission: AccessModeAdmin,
+				UnitsMap:   map[string]string{"repo.code": "read"},
+			}, false},
 		}
 		for _, tc := range cases {
 			t.Run(tc.name, func(t *testing.T) {
@@ -226,6 +236,10 @@ func Test_TeamNegative(t *testing.T) {
 				}
 			})
 		}
+		// explicit check of the owner->admin normalization
+		normalized := CreateTeamOption{Name: "x", Permission: AccessModeOwner, UnitsMap: map[string]string{"repo.code": "read"}}
+		require.NoError(t, normalized.Validate())
+		assert.Equal(t, AccessModeAdmin, normalized.Permission)
 	})
 
 	// EditTeamOption.Validate (table-driven)
@@ -240,7 +254,11 @@ func Test_TeamNegative(t *testing.T) {
 			{"empty name", EditTeamOption{Permission: AccessModeRead}, true},
 			{"name too long (>30)", EditTeamOption{Name: longName, Permission: AccessModeAdmin}, true},
 			{"description too long", EditTeamOption{Name: "x", Permission: AccessModeAdmin, Description: &tooLongDesc}, true},
-			{"valid", EditTeamOption{Name: "x", Permission: AccessModeWrite}, false},
+			{"valid", EditTeamOption{
+				Name:       "x",
+				Permission: AccessModeWrite,
+				UnitsMap:   map[string]string{"repo.code": "read"},
+			}, false},
 		}
 		for _, tc := range cases {
 			t.Run(tc.name, func(t *testing.T) {
